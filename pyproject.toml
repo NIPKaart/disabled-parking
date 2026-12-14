@@ -27,7 +27,7 @@ cities = [
   "brussel>=0.2.1,<0.3.0",
   "dresden>=0.2.1,<0.3.0",
   "dusseldorf>=1.0.0,<2.0.0",
-  "eindhoven==6.0.1",
+  "eindhoven @ https://github.com/klaasnicolaas/python-eindhoven/archive/3ecd4af7a753f2f340e27b2e3e4845cae5da8502.tar.gz",
   "hamburg>=3.0.0,<4.0.0",
   "koeln==1.0.0",
   "liege>=1.0.0,<2.0.0",
