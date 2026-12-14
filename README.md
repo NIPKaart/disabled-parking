@@ -63,6 +63,10 @@ uv run pre-commit run --all-files
 
 See the [collector documentation](docs/collector.md) for package responsibilities, source limitations and R2 retention, and the [core delivery contract](https://github.com/NIPKaart/core/blob/main/docs/development/data-import-contract.md) for mappings, registration and review requirements.
 
+### Eindhoven security update
+
+Until a corrected Eindhoven release is published on PyPI, the collector pins the patched source archive at commit `3ecd4af7a753f2f340e27b2e3e4845cae5da8502` from [python-eindhoven#1378](https://github.com/klaasnicolaas/python-eindhoven/pull/1378). That implementation uses standard-library JSON and removes orjson. The archive is pinned by commit and hash in `uv.lock`; both Docker and local installs use the same dependency. Replace the source pin with the corrected PyPI release after it is published.
+
 ## Contributing
 
 Report bugs or propose a new source through [GitHub issues][issues-url]. For code changes, run the development checks above and open a pull request.
