@@ -399,7 +399,7 @@ cities = [
     { name = "async-timeout", specifier = ">=4,<6" },
     { name = "brussel", specifier = ">=0.2.1,<0.3.0" },
     { name = "dresden", specifier = ">=0.2.1,<0.3.0" },
-    { name = "dusseldorf", specifier = ">=1.0.0,<2.0.0" },
+    { name = "dusseldorf", specifier = ">=2.0.0,<2.1.0" },
     { name = "eindhoven", specifier = "==7.0.0" },
     { name = "hamburg", specifier = ">=3.0.0,<4.0.0" },
     { name = "koeln", specifier = "==1.0.0" },
@@ -441,15 +441,15 @@ wheels = [
 
 [[package]]
 name = "dusseldorf"
-version = "1.0.0"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/33/03/69147e70549027fb050e3501fed0ece968e2731960b4696d5f0c034f9808/dusseldorf-1.0.0.tar.gz", hash = "sha256:b55384fa736b9b59aa80e1b20e37c9e59fb5b84de4e1b76260765e5e6594368f", size = 11009, upload-time = "2023-06-29T11:54:33.445Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/cf/52/4bd6d7d5bf5deb2f4eba8795455980871c2c0e5b76a0051d147d1834eeeb/dusseldorf-2.0.0.tar.gz", hash = "sha256:e7d99b6aad73321e7750953bff53f634fc89f3a43d81579cb4b638a3b32b0a6b", size = 8547, upload-time = "2026-12-25T00:27:20.75Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/21/b2/3e665495f6c378744f23ed46fc6aaaa5a1419304b8cf860921c9b59bf1f2/dusseldorf-1.0.0-py3-none-any.whl", hash = "sha256:3ae1f0554e77708c33e2ea35dc7be789d1525d999e017edda41d093fc7ed381b", size = 9093, upload-time = "2023-06-29T11:54:32.426Z" },
+    { url = "https://files.pythonhosted.org/packages/87/b1/49b14c4f687b420186b68db9d7c211d10435b0e91692051295aeb53d3d79/dusseldorf-2.0.0-py3-none-any.whl", hash = "sha256:742d98080573ccaa6c1eedc82e2d27cb0da93af630bdc088c5c30ebea2479f0a", size = 9633, upload-time = "2026-12-25T00:27:19.862Z" },
 ]
 
 [[package]]
