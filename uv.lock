@@ -398,7 +398,7 @@ cities = [
     { name = "arnhem", specifier = "==2.0.1" },
     { name = "async-timeout", specifier = ">=4,<6" },
     { name = "brussel", specifier = ">=0.2.1,<0.3.0" },
-    { name = "dresden", specifier = ">=0.2.1,<0.3.0" },
+    { name = "dresden", specifier = ">=2.0.0,<2.1.0" },
     { name = "dusseldorf", specifier = ">=1.0.0,<2.0.0" },
     { name = "eindhoven", specifier = "==7.0.0" },
     { name = "hamburg", specifier = ">=3.0.0,<4.0.0" },
@@ -427,16 +427,16 @@ wheels = [
 
 [[package]]
 name = "dresden"
-version = "0.2.1"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
-    { name = "pytz" },
+    { name = "tzdata" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8c/57/9d4afbe3a3fc502ef231a556b0619035d2d0e8601749695ab4b2ef5c8538/dresden-0.2.1.tar.gz", hash = "sha256:efd1cfba146dbb6303ca9d3999d935546ed401c74b202c7203dfd31cb543751c", size = 7460, upload-time = "2023-04-03T10:15:26.674Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/05/e8/9f395572966884dd4f06492c263ab03ba6068374f12ee4ecdb19f17ec746/dresden-2.0.0.tar.gz", hash = "sha256:d25264e851d57c303986dd1cea264bc55cffdd8d6540d7405bdce9c0083ab857", size = 7650, upload-time = "2026-12-25T00:26:49.956Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9a/24/bcc9a11156309e57f6e708239d3533532e20e877c876c1663b7a7a3d7d49/dresden-0.2.1-py3-none-any.whl", hash = "sha256:e6553d7d19ead925df52a0382e675193d225245f234a647a70ffbadf23ab50b8", size = 8201, upload-time = "2023-04-03T10:15:25.086Z" },
+    { url = "https://files.pythonhosted.org/packages/44/f7/5499a90a372a1f6ca9221750911c42de66f6e7227971089826dd2e44488e/dresden-2.0.0-py3-none-any.whl", hash = "sha256:7f6b981fadc0a5f2c50923fd5d1c07000a5aaeb0a238aac0be45cebb67356e6e", size = 8626, upload-time = "2026-12-25T00:26:49.05Z" },
 ]
 
 [[package]]
@@ -1165,6 +1165,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz", hash = "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5", size = 113555, upload-time = "2026-07-02T08:40:05.92Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
+]
+
+[[package]]
+name = "tzdata"
+version = "2026.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz", hash = "sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d", size = 201017, upload-time = "2026-10-28T09:57:09.137Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl", hash = "sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec", size = 348210, upload-time = "2026-10-28T09:57:07.276Z" },
 ]
 
 [[package]]
