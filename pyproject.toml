@@ -25,7 +25,7 @@ cities = [
   "antwerpen==2.0.1",
   "arnhem==2.0.1",
   "brussel>=0.2.1,<0.3.0",
-  "dortmund",
+  "dortmund==0.1.0",
   "dresden>=2.0.0,<3.0.0",
   "dusseldorf>=2.0.0,<3.0.0",
   "eindhoven==7.0.0",
@@ -48,9 +48,6 @@ dev = [
 [tool.uv]
 package = false
 default-groups = ["cities", "dev"]
-
-[tool.uv.sources]
-dortmund = { git = "https://github.com/klaasnicolaas/python-dortmund.git", rev = "c3a4b54ff5dc8ca2e6ae9466350c04f90a43097e" }
 
 [tool.pylint.BASIC]
 good-names = [

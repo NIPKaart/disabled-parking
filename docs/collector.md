@@ -53,13 +53,13 @@ npx wrangler r2 bucket lifecycle list nipkaart-imports --jurisdiction eu
 
 ## Dependencies
 
-The Amsterdam, Antwerpen, Arnhem, Eindhoven, Köln, Namur and Stockholm package releases are pinned exactly in [`pyproject.toml`](../pyproject.toml). [`uv.lock`](../uv.lock) records the resolved versions and distribution hashes. Update both files together and verify the collector tests and a local export for each changed source.
+The Amsterdam, Antwerpen, Arnhem, Dortmund, Eindhoven, Köln, Namur and Stockholm package releases are pinned exactly in [`pyproject.toml`](../pyproject.toml). [`uv.lock`](../uv.lock) records the resolved versions and distribution hashes. Update both files together and verify the collector tests and a local export for each changed source.
 
 ## Source review
 
 Use one compact assessment per source: dataset and check date, then a table with **topic, conclusion, mapping/handling and evidence**, followed by the decision. Cover reuse, access, identity, currency and completeness. Keep evidence in one place and link to it from collector and core documentation. Unknown source values are recorded as unknown; additional publisher confirmation is needed only when the intended mapping or publication claim requires it.
 
-[Dortmund's assessment](dortmund-source-review.md) documents the municipal API used by `de-dortmund` (`oeffentlich-all`). The collector calls `ODPDortmund.parking_collection(access_type=AccessType.PUBLIC)` for `zugang='öffentlich'`, keeps the full portal `recordid` and leaves capacity, orientation and observation date unknown. Core reconciles identity changes. There is no regional fallback. The NRW export omitted 268 of the city's 368 public points.
+[Dortmund's assessment](dortmund-source-review.md) documents the municipal API used by `de-dortmund` (`oeffentlich-all`). The collector uses [`dortmund==0.1.0`](https://pypi.org/project/dortmund/0.1.0/) and calls `ODPDortmund.parking_collection(access_type=AccessType.PUBLIC)` for `zugang='öffentlich'`, keeps the full portal `recordid` and leaves capacity, orientation and observation date unknown. Core reconciles identity changes. There is no regional fallback. The NRW export omitted 268 of the city's 368 public points.
 
 [Eindhoven's assessment](eindhoven-source-review.md) records accepted public-domain reuse, original IDs and unknown access/currency. Intake and publication use core's existing source approval and review. Dataset IDs have no legacy aliases or automatic migration.
 
@@ -75,4 +75,4 @@ The live selection contains 445 unique source points describing 605 bays, with c
 
 ## Uniform record identifiers
 
-The municipal packages expose `record.id` consistently: Amsterdam source `id`, Arnhem asset `ID`, Eindhoven `objectid`, Namur `identifiant`, Antwerpen `GISID`, Stockholm feature `id` and Köln `id`. These are field-name changes, not new ID values or a change to the `nipkaart-municipal-2` transport. Arnhem retains its auxiliary ArcGIS `OBJECTID` only in original source attributes and in retrieval checks; it never replaces the selected asset identity. Raw source fields and any source-specific legacy inspection models remain distinct from the shared collection interface. All seven adapters use published package releases, pinned exactly with distribution hashes in the lockfile.
+The municipal packages expose `record.id` consistently: Amsterdam source `id`, Arnhem asset `ID`, Dortmund portal `recordid`, Eindhoven `objectid`, Namur `identifiant`, Antwerpen `GISID`, Stockholm feature `id` and Köln `id`. These are field-name changes, not new ID values or a change to the `nipkaart-municipal-2` transport. Arnhem retains its auxiliary ArcGIS `OBJECTID` only in original source attributes and in retrieval checks; it never replaces the selected asset identity. Raw source fields and any source-specific legacy inspection models remain distinct from the shared collection interface. All eight adapters use published package releases, pinned exactly with distribution hashes in the lockfile.

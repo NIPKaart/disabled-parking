@@ -399,7 +399,7 @@ cities = [
     { name = "arnhem", specifier = "==2.0.1" },
     { name = "async-timeout", specifier = ">=4,<6" },
     { name = "brussel", specifier = ">=0.2.1,<0.3.0" },
-    { name = "dortmund", git = "https://github.com/klaasnicolaas/python-dortmund.git?rev=c3a4b54ff5dc8ca2e6ae9466350c04f90a43097e" },
+    { name = "dortmund", specifier = "==0.1.0" },
     { name = "dresden", specifier = ">=2.0.0,<3.0.0" },
     { name = "dusseldorf", specifier = ">=2.0.0,<3.0.0" },
     { name = "eindhoven", specifier = "==7.0.0" },
@@ -429,11 +429,15 @@ wheels = [
 
 [[package]]
 name = "dortmund"
-version = "0.0.0"
-source = { git = "https://github.com/klaasnicolaas/python-dortmund.git?rev=c3a4b54ff5dc8ca2e6ae9466350c04f90a43097e#c3a4b54ff5dc8ca2e6ae9466350c04f90a43097e" }
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "yarl" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8c/3f/493214d3e1d74a1d03addbf938d8bef1d1febd4dba026c530b04825d6b2d/dortmund-0.1.0.tar.gz", hash = "sha256:6e1f0c72c0336b74a9a8e782ffb1f592b384ee888a81edd7976b192221bf712f", size = 8149, upload-time = "2026-12-27T17:26:32.425Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/72/fb/40e2f72d2fc354b9e02985321dae69221bd84ae37f7fd2b8e0ec00394c13/dortmund-0.1.0-py3-none-any.whl", hash = "sha256:582187c5037a83a203d4894594fef0a95f0f0a76221aa429381c183f5778e68e", size = 9313, upload-time = "2026-12-27T17:26:31.528Z" },
 ]
 
 [[package]]
