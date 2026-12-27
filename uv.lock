@@ -366,6 +366,7 @@ cities = [
     { name = "arnhem" },
     { name = "async-timeout" },
     { name = "brussel" },
+    { name = "dortmund" },
     { name = "dresden" },
     { name = "dusseldorf" },
     { name = "eindhoven" },
@@ -398,6 +399,7 @@ cities = [
     { name = "arnhem", specifier = "==2.0.1" },
     { name = "async-timeout", specifier = ">=4,<6" },
     { name = "brussel", specifier = ">=0.2.1,<0.3.0" },
+    { name = "dortmund", specifier = "==0.1.0" },
     { name = "dresden", specifier = ">=2.0.0,<3.0.0" },
     { name = "dusseldorf", specifier = ">=2.0.0,<3.0.0" },
     { name = "eindhoven", specifier = "==7.0.0" },
@@ -423,6 +425,19 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/68/bc/d36966de7304047a1001a7559fbf266c464bb5d8cc85464536ef8c9bcc32/distlib-0.4.4.tar.gz", hash = "sha256:ca4175b4ac7f71223cc30ed7248c45d2b38c2439d8ee6e498ab67ed63cf3508d", size = 621304, upload-time = "2026-10-16T13:56:34.203Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c1/2b/238f02a4927fa2e27aa995371d240a468b52e42eae44a678434aff736b38/distlib-0.4.4-py2.py3-none-any.whl", hash = "sha256:cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638", size = 472099, upload-time = "2026-10-16T13:56:32.053Z" },
+]
+
+[[package]]
+name = "dortmund"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aiohttp" },
+    { name = "yarl" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8c/3f/493214d3e1d74a1d03addbf938d8bef1d1febd4dba026c530b04825d6b2d/dortmund-0.1.0.tar.gz", hash = "sha256:6e1f0c72c0336b74a9a8e782ffb1f592b384ee888a81edd7976b192221bf712f", size = 8149, upload-time = "2026-12-27T17:26:32.425Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/72/fb/40e2f72d2fc354b9e02985321dae69221bd84ae37f7fd2b8e0ec00394c13/dortmund-0.1.0-py3-none-any.whl", hash = "sha256:582187c5037a83a203d4894594fef0a95f0f0a76221aa429381c183f5778e68e", size = 9313, upload-time = "2026-12-27T17:26:31.528Z" },
 ]
 
 [[package]]

@@ -6,9 +6,9 @@ This collector turns source package collections into complete municipal deliveri
 
 ## Package collection contract
 
-Package-backed municipal adapters call `parking_collection(parking_type=..., max_records=...)` and receive `ParkingCollection(records, total_count, pages_fetched, source_version, complete=True)`. Every collection record exposes its original selected identity as `id`; the collector maps it to the existing `external_id` delivery field. The package owns source requests, pagination, parsing, original IDs, raw source attributes and completeness checks. Source-specific field names remain in `source_attributes`, never as alternate collection identity accessors. The collector owns the approved selection, NIPKaart mapping, bounds checks, atomic file output and R2 delivery. See the [shared package contract](https://github.com/NIPKaart/core/blob/main/docs/development/data-import-contract.md#reusable-package-collection-contract) for the fields, errors and release order.
+Package-backed municipal adapters call `parking_collection()` with the source selection and record limit. The package handles requests, pagination and parsing. It returns a complete `ParkingCollection` or raises an error. The collector maps the records, checks geographic bounds and writes the snapshot atomically before delivery to R2. See the [shared package contract](https://github.com/NIPKaart/core/blob/main/docs/development/data-import-contract.md#reusable-package-collection-contract) for the return fields and release order.
 
-`max_records` is a safety ceiling, never a request to truncate. Source errors and observed count/version inconsistencies return no collection; the collector keeps its last valid delivery. A package may prove a complete empty selection, but the exporter still rejects empty deliveries. `source_version` is an opaque dataset-wide revision or `None`; Amsterdam has no verified dataset-wide revision, while Eindhoven and Namur compare Opendatasoft processing metadata before and after collection. This does not guarantee a transactional snapshot or current availability.
+`max_records` limits the size of a complete selection. The collector keeps the last valid delivery if retrieval fails, counts disagree or the selection is empty. When the source provides a dataset revision, the package checks it before and after retrieval. For Opendatasoft this is the processing timestamp. Amsterdam has no verified dataset revision, so `source_version` is `None`. A consistent revision does not guarantee a transactional snapshot or current availability.
 
 Capped/inspection methods stay available, but Eindhoven now uses only the v2.1 source endpoint and one `ParkingSpot` model. Its `id` is the original `objectid`; consumers of the old portal `recordid` and `record_timestamp` must migrate with the major package release. Typed `ParkingData` and `Geometry` retain convenient source-field and coordinate access alongside complete `source_attributes`.
 
@@ -20,7 +20,9 @@ Deliveries use `nipkaart-municipal-2`. Each file carries a `source` block from t
 
 Namur selects the public-road `PMR` records from the city's point dataset. The complete selection covers the published agglomeration, not the entire municipality. Original `identifiant` values are kept; long-term ID stability is not guaranteed by the publisher. General PMR access requires the appropriate parking card and does not imply current availability. Capacity and orientation remain unknown. Original parking-zone hours, dimensions and other claims are preserved in `source_attributes`; they are context, not automatically interpreted as PMR restrictions. `source_updated_at` uses `date_modif`, not portal processing time. The list is indicative and on-site signs remain authoritative.
 
-Records keep the source's own claims in `source_attributes`. Source-specific rules stay in the adapters: Amsterdam delivers only general E6a bays and maps its bay orientation to the neutral `orientation` values `perpendicular`, `parallel` and `angle`; Eindhoven delivers points with `access_category` `unknown` and no orientation.
+Amsterdam uses the source `id`, selects general E6a bays and maps orientation to `perpendicular`, `parallel` or `angle`.
+
+Eindhoven delivers points with `access_category` set to `unknown` and no orientation.
 
 Groningen uses the city's licensed WFS directly; there is no existing reusable Groningen package. It selects `TYPE='gehandicapten algemeen' AND ETYPE='E06'`, preserving all polygon rings and source claims. Personally reserved and unknown categories are excluded. Capacity and record-update dates remain unknown. The whole bounded selection must match the WFS counts and a repeated fetch of all claims; only the request-dependent feature IDs may change. IDs are preserved as received, never manufactured from coordinates. Core's municipal identity reconciliation must deploy before this collector is enabled: it retains parking UUIDs and requires explicit review for uncertain links. The source describes monthly updates and coverage of the schilwijken; daily delivery does not establish daily source observations. Source verification and two real delivery identities are recorded in the PR for [#811](https://github.com/NIPKaart/disabled-parking/issues/811).
 
@@ -53,17 +55,17 @@ npx wrangler r2 bucket lifecycle list nipkaart-imports --jurisdiction eu
 
 ## Dependencies
 
-The Amsterdam, Antwerpen, Arnhem, Eindhoven, Köln, Namur and Stockholm package releases are pinned exactly in [`pyproject.toml`](../pyproject.toml). [`uv.lock`](../uv.lock) records the resolved versions and distribution hashes. Update both files together and verify the collector tests and a local export for each changed source.
+For adapters that use a source package, pin the package to a published version in the `cities` group of [`pyproject.toml`](../pyproject.toml). Regenerate [`uv.lock`](../uv.lock) to capture distribution hashes, run the collector tests and verify a local export for each changed source. The [dataset registry](../app/datasets.py) determines which sources run.
 
 ## Source review
 
 Use one compact assessment per source: dataset and check date, then a table with **topic, conclusion, mapping/handling and evidence**, followed by the decision. Cover reuse, access, identity, currency and completeness. Keep evidence in one place and link to it from collector and core documentation. Unknown source values are recorded as unknown; additional publisher confirmation is needed only when the intended mapping or publication claim requires it.
 
-[Dortmund's assessment](dortmund-source-review.md) recommends the municipal API for a future collector. The NRW export omitted 268 of the city's 368 public points.
+[Dortmund's assessment](dortmund-source-review.md) documents the municipal API used by `de-dortmund` (`oeffentlich-all`). The collector calls `ODPDortmund.parking_collection(access_type=AccessType.PUBLIC)` for `zugang='öffentlich'`, keeps the full portal `recordid` and leaves capacity, orientation and observation date unknown. Core reconciles identity changes. There is no regional fallback. The NRW export omitted 268 of the city's 368 public points.
 
 [Eindhoven's assessment](eindhoven-source-review.md) records accepted public-domain reuse, original IDs and unknown access/currency. Intake and publication use core's existing source approval and review. Dataset IDs have no legacy aliases or automatic migration.
 
-[Stockholm's assessment](stockholm-source-review.md) records the complete 2,294-record source check, real private-R2 delivery and isolated core acceptance. Stockholm retains original regulation lines and unknown access/capacity/currency; one collapsed component requires explicit geometry review in core. Configure `STOCKHOLM_API_KEY` for collection. Stockholm uses the published package release v2.0.1; the core companion must land before merging/deploying this collector integration.
+[Stockholm's assessment](stockholm-source-review.md) records the complete 2,294-record source check, real private-R2 delivery and isolated core acceptance. Stockholm retains the feature `id`, original regulation lines and unknown access/capacity/currency; one collapsed component requires explicit geometry review in core. Configure `STOCKHOLM_API_KEY` for collection. Stockholm uses the published package release v2.0.1; the core companion must land before merging/deploying this collector integration.
 
 ## Köln
 
@@ -75,4 +77,4 @@ The live selection contains 445 unique source points describing 605 bays, with c
 
 ## Uniform record identifiers
 
-The municipal packages expose `record.id` consistently: Amsterdam source `id`, Arnhem asset `ID`, Eindhoven `objectid`, Namur `identifiant`, Antwerpen `GISID`, Stockholm feature `id` and Köln `id`. These are field-name changes, not new ID values or a change to the `nipkaart-municipal-2` transport. Arnhem retains its auxiliary ArcGIS `OBJECTID` only in original source attributes and in retrieval checks; it never replaces the selected asset identity. Raw source fields and any source-specific legacy inspection models remain distinct from the shared collection interface. All seven adapters use published package releases, pinned exactly with distribution hashes in the lockfile.
+Each package exposes the original source identifier as `record.id`. The adapter converts it to a string for `external_id` and preserves the original fields in `source_attributes`. Keep leading zeros and the source's choice of identity. For example, Arnhem uses the asset `ID` for identity and retains the auxiliary ArcGIS `OBJECTID` for retrieval checks and provenance.

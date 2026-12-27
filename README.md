@@ -13,7 +13,7 @@
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
 
-Collect municipal accessible-parking data for [NIPKaart](https://nipkaart.nl). One container collects Amsterdam (`nl-amsterdam`), Arnhem (`nl-arnhem`), Eindhoven (`nl-eindhoven`), Namur (`be-namur`), Antwerpen (`be-antwerpen`), Stockholm (`se-stockholm`) Groningen (`nl-groningen`) and Köln (`de-koeln`) and uploads complete deliveries to private Cloudflare R2 for review in core.
+The [NIPKaart](https://nipkaart.nl) collector uploads complete snapshots of [registered municipal datasets](app/datasets.py) to private Cloudflare R2 for review in core. [Location proposals](app/proposals/__init__.py) follow a separate delivery path.
 
 ## Run
 
@@ -29,20 +29,15 @@ Each dataset runs daily and retries failures independently. Set `COLLECTOR_INTER
 
 ## Local export
 
-Requires Python 3.14+ and [uv](https://docs.astral.sh/uv/). No R2 credentials needed.
+Use Python 3.14+ and [uv](https://docs.astral.sh/uv/). Local exports require no R2 credentials.
 
 ```bash
 uv sync --locked
-uv run python export.py --city amsterdam --output /tmp/amsterdam.json
-uv run python export.py --city eindhoven --output /tmp/eindhoven.json
-uv run python export.py --city namur --output /tmp/namur.json
-uv run python export.py --city antwerpen --output /tmp/antwerpen.json
-uv run python export.py --city groningen --output /tmp/groningen.json
-uv run python export.py --city koeln --output /tmp/koeln.json
-uv run python export.py --city ndw --output /tmp/ndw-e6.json
-# With STOCKHOLM_API_KEY set in the process environment:
-uv run python export.py --city stockholm --output /tmp/stockholm.json
+uv run python export.py --help
+uv run python export.py --city dortmund --output /tmp/dortmund.json
 ```
+
+Replace `dortmund` with any `--city` value shown by `--help` and choose an output path. The CLI reads both registries. For Stockholm, set `STOCKHOLM_API_KEY` in the process environment. The `ndw` option exports [location proposals](#ndw-location-proposal-delivery).
 
 Exports are for source review; publication requires approval in core. See the [collector documentation](docs/collector.md) for source selections and limitations.
 
