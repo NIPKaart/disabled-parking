@@ -20,7 +20,7 @@ Checked **2026-12-27** · Stadt Dortmund, Tiefbauamt · `fb66-behindertenstellpl
 2. Compare the set of `geo_point_2d` pairs `(lon, lat)` against `parkingPublicationLight.parkingSite[].locationAndDimension.coordinatesForDisplay` pairs `(longitude, latitude)` without rounding. The intersection contained 100 points, with 268 city-only and zero NRW-only points.
 3. Compare the NRW set with the city's [unfiltered first page][first] without specifying an order. The sets matched exactly on the check date. This observation does not establish how NRW retrieves the data. Default ordering can change.
 
-This assessment covers source selection only. Registration, approval and publication remain separate. [Back to collector documentation](collector.md).
+This assessment covers source selection only. See the collector documentation for registration. Approval and publication remain separate. [Back to collector documentation](collector.md).
 
 [metadata]: https://open-data.dortmund.de/api/explore/v2.1/catalog/datasets/fb66-behindertenstellplaetze
 [count]: https://open-data.dortmund.de/api/explore/v2.1/catalog/datasets/fb66-behindertenstellplaetze/records?where=zugang%3D%27%C3%B6ffentlich%27&limit=1

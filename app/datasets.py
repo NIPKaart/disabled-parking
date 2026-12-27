@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
 from app.cities.belgium import antwerpen, namur
-from app.cities.germany import koeln
+from app.cities.germany import dortmund, koeln
 from app.cities.netherlands import amsterdam, arnhem, den_haag, eindhoven, groningen
 from app.cities.sweden import stockholm
 
@@ -76,6 +76,31 @@ class Dataset:
 
 # Licences and terms verified on the publication pages on 2026-09-28.
 DATASETS = {
+    "dortmund": Dataset(
+        code="de-dortmund",
+        selection="oeffentlich-all",
+        source=dortmund.Municipality,
+        description=SourceDescription(
+            name="Dortmund öffentliche Behindertenstellplätze",
+            publisher="Stadt Dortmund, Tiefbauamt",
+            source_url="https://open-data.dortmund.de/explore/dataset/fb66-behindertenstellplaetze/",
+            licence="DL-DE-ZERO-2.0",
+            terms_url="https://www.govdata.de/dl-de/zero-2-0",
+            attribution=(
+                "Stadt Dortmund, Tiefbauamt; Behindertenstellplätze; "
+                "Datenlizenz Deutschland - Zero 2.0; genormaliseerd door NIPKaart. "
+                "Capaciteit en waarnemingsdatum onbekend. Bebording ter plaatse "
+                "is leidend."
+            ),
+            country="DE",
+            subdivision="DE-NW",
+            municipality_scheme="de-ags",
+            municipality_code="05913000",
+            municipality_name="Dortmund",
+            bounds=(7.28, 51.40, 7.68, 51.64),
+            expected_interval_hours=24,
+        ),
+    ),
     "koeln": Dataset(
         code="de-koeln",
         selection="general-disabled-all",
