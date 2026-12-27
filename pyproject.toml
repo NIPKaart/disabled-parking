@@ -50,7 +50,7 @@ package = false
 default-groups = ["cities", "dev"]
 
 [tool.uv.sources]
-dortmund = { git = "https://github.com/klaasnicolaas/python-dortmund.git", rev = "10d9d32e39f7174c81072b2ee1458a579917ff11" }
+dortmund = { git = "https://github.com/klaasnicolaas/python-dortmund.git", rev = "92c2d6d744884ba4e627f30f12e0de9578e72185" }
 
 [tool.pylint.BASIC]
 good-names = [

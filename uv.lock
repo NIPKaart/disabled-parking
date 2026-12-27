@@ -399,7 +399,7 @@ cities = [
     { name = "arnhem", specifier = "==2.0.1" },
     { name = "async-timeout", specifier = ">=4,<6" },
     { name = "brussel", specifier = ">=0.2.1,<0.3.0" },
-    { name = "dortmund", git = "https://github.com/klaasnicolaas/python-dortmund.git?rev=10d9d32e39f7174c81072b2ee1458a579917ff11" },
+    { name = "dortmund", git = "https://github.com/klaasnicolaas/python-dortmund.git?rev=92c2d6d744884ba4e627f30f12e0de9578e72185" },
     { name = "dresden", specifier = ">=2.0.0,<3.0.0" },
     { name = "dusseldorf", specifier = ">=2.0.0,<3.0.0" },
     { name = "eindhoven", specifier = "==7.0.0" },
@@ -429,10 +429,11 @@ wheels = [
 
 [[package]]
 name = "dortmund"
-version = "0.1.0"
-source = { git = "https://github.com/klaasnicolaas/python-dortmund.git?rev=10d9d32e39f7174c81072b2ee1458a579917ff11#10d9d32e39f7174c81072b2ee1458a579917ff11" }
+version = "0.0.0"
+source = { git = "https://github.com/klaasnicolaas/python-dortmund.git?rev=92c2d6d744884ba4e627f30f12e0de9578e72185#92c2d6d744884ba4e627f30f12e0de9578e72185" }
 dependencies = [
     { name = "aiohttp" },
+    { name = "yarl" },
 ]
 
 [[package]]
