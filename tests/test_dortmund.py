@@ -7,15 +7,15 @@ import unittest
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
-from dortmund import DortmundError, ParkingCollection, ParkingRecord, ParkingType
+from dortmund import AccessType, ODPDortmundError, ParkingCollection, ParkingSpot
 
 from app.export import export_dataset
 from app.records import SourceError
 
 
-def point() -> ParkingRecord:
+def point() -> ParkingSpot:
     """Represent a public point with a leading zero and nullable source fields."""
-    return ParkingRecord(
+    return ParkingSpot(
         "001a",
         {"type": "Point", "coordinates": [7.45, 51.51]},
         {
@@ -36,7 +36,7 @@ class DortmundTests(unittest.IsolatedAsyncioTestCase):
         item = point()
         with (
             tempfile.TemporaryDirectory() as directory,
-            patch("app.cities.germany.dortmund.StadtDortmund") as factory,
+            patch("app.cities.germany.dortmund.ODPDortmund") as factory,
         ):
             client = factory.return_value.__aenter__.return_value
             client.parking_collection = AsyncMock(
@@ -46,7 +46,7 @@ class DortmundTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(await export_dataset("dortmund", output), 1)
             data = json.loads(output.read_bytes())
         client.parking_collection.assert_awaited_once_with(
-            parking_type=ParkingType.PUBLIC
+            access_type=AccessType.PUBLIC
         )
         self.assertEqual(data["dataset"], "de-dortmund")
         self.assertEqual(data["selection"], "oeffentlich-all")
@@ -80,7 +80,7 @@ class DortmundTests(unittest.IsolatedAsyncioTestCase):
         outside = point()
         outside.geometry["coordinates"] = [51.51, 7.45]
         for result in [
-            DortmundError("changed revision"),
+            ODPDortmundError("changed revision"),
             ParkingCollection([], 0, 1, "revision"),
             ParkingCollection([point()], 2, 1, "revision"),
             ParkingCollection([point(), point()], 2, 1, "revision"),
@@ -91,7 +91,7 @@ class DortmundTests(unittest.IsolatedAsyncioTestCase):
             with (
                 self.subTest(result=result),
                 tempfile.TemporaryDirectory() as directory,
-                patch("app.cities.germany.dortmund.StadtDortmund") as factory,
+                patch("app.cities.germany.dortmund.ODPDortmund") as factory,
             ):
                 output = Path(directory) / "last.json"
                 output.write_bytes(b"previous")

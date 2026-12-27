@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from dortmund import DortmundError, ParkingType, StadtDortmund
+from dortmund import AccessType, ODPDortmund, ODPDortmundError
 
 from app.cities import City
 from app.records import Collection, SourceError
 
 if TYPE_CHECKING:
-    from dortmund import ParkingRecord
+    from dortmund import ParkingSpot
 
 
 class Municipality(City):
@@ -23,12 +23,16 @@ class Municipality(City):
     async def collect(self) -> Collection:
         """Request the entire public selection or fail without a delivery."""
         try:
-            async with StadtDortmund() as client:
-                result = await client.parking_collection(
-                    parking_type=ParkingType.PUBLIC
-                )
+            async with ODPDortmund() as client:
+                result = await client.parking_collection(access_type=AccessType.PUBLIC)
             records = [self.normalize(item) for item in result.records]
-        except (DortmundError, TimeoutError, ValueError, TypeError, KeyError) as error:
+        except (
+            ODPDortmundError,
+            TimeoutError,
+            ValueError,
+            TypeError,
+            KeyError,
+        ) as error:
             message = "Dortmund source retrieval or mapping failed"
             raise SourceError(message) from error
         return Collection(
@@ -36,7 +40,7 @@ class Municipality(City):
         )
 
     @staticmethod
-    def normalize(item: ParkingRecord) -> dict[str, Any]:
+    def normalize(item: ParkingSpot) -> dict[str, Any]:
         """Retain source evidence without inferring capacity or observation dates."""
         attributes = item.source_attributes
         if (
