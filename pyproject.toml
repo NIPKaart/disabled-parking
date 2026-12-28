@@ -28,7 +28,7 @@ cities = [
   "dortmund==0.1.0",
   "dresden>=2.0.0,<3.0.0",
   "dusseldorf>=2.0.0,<3.0.0",
-  "eindhoven",
+  "eindhoven==8.0.0",
   "hamburg>=5.0.0,<6.0.0",
   "koeln==1.0.0",
   "liege>=2.0.0,<3.0.0",
@@ -48,9 +48,6 @@ dev = [
 [tool.uv]
 package = false
 default-groups = ["cities", "dev"]
-
-[tool.uv.sources]
-eindhoven = { git = "https://github.com/klaasnicolaas/python-eindhoven.git", rev = "f612ff34a0884d42fdf6a90ed8ded7a6fc6b1d40" }
 
 [tool.pylint.BASIC]
 good-names = [
