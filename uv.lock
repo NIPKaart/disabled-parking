@@ -402,7 +402,7 @@ cities = [
     { name = "dortmund", specifier = "==0.1.0" },
     { name = "dresden", specifier = ">=2.0.0,<3.0.0" },
     { name = "dusseldorf", specifier = ">=2.0.0,<3.0.0" },
-    { name = "eindhoven", specifier = "==7.0.0" },
+    { name = "eindhoven", specifier = "==8.0.0" },
     { name = "hamburg", specifier = ">=5.0.0,<6.0.0" },
     { name = "koeln", specifier = "==1.0.0" },
     { name = "liege", specifier = ">=2.0.0,<3.0.0" },
@@ -469,16 +469,16 @@ wheels = [
 
 [[package]]
 name = "eindhoven"
-version = "7.0.0"
+version = "8.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "mashumaro" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8b/9d/4656aa896ac43293263cec1abd8de01c177cd9105eb498a5698362140475/eindhoven-7.0.0.tar.gz", hash = "sha256:4aca596b158ab9de11f66b1babf61a46610b44990a3182e52d1a7f1cba7bd6ce", size = 9601, upload-time = "2026-12-14T12:00:51.3Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/64/5e/b7585a8ad7be42d4cf2931540f732c5b5c58e0fe605ab6fe5a52488d364c/eindhoven-8.0.0.tar.gz", hash = "sha256:2cead7028cc8063b14270bdf514642b3d5fb40a084f2370730e88c57801dbced", size = 9876, upload-time = "2026-12-28T16:28:38.712Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/03/57/7f3232135c33727e8bf703a4079db1d2d07faf9800fc8dff618e2bc1da03/eindhoven-7.0.0-py3-none-any.whl", hash = "sha256:18b4cb1f0cfc763ae40893ef90f76cedc1663f9e1635357555aef4e798e08a12", size = 10698, upload-time = "2026-12-14T12:00:50.006Z" },
+    { url = "https://files.pythonhosted.org/packages/63/ab/219346b231961d94d7250f5a454f69581e7a40f538b13611a4da9292dbc6/eindhoven-8.0.0-py3-none-any.whl", hash = "sha256:4c67ce679e4401fd52af270bd2b1b6ac8b9e5454455e456616d20dc8f47a0813", size = 10954, upload-time = "2026-12-28T16:28:37.569Z" },
 ]
 
 [[package]]
