@@ -1,4 +1,4 @@
-"""Check complete Eindhoven collection and the honest review-only mapping."""
+"""Check complete Eindhoven collection and general parking selection."""
 # ruff: noqa: PT009, PT027
 
 from __future__ import annotations
@@ -19,15 +19,20 @@ from app.records import SourceError
 
 
 def source_record(object_id: int = 15626) -> dict:
-    """Small source-shaped record, with an actual point rather than a polygon."""
+    """Small source-shaped record, with a polygon and a separate portal point."""
     return {
         "objectid": object_id,
-        "straat": "Venbergsemolen",
-        "type_en_merk": "Parkeerplaats Gehandicapten",
-        "aantal": 1.0,
+        "straatnaam": "Venbergsemolen",
+        "type": "e6a",
+        "type_parkeerplaats": "Algemene gehandicaptenparkeerplaats",
         "geo_shape": {
             "type": "Feature",
-            "geometry": {"type": "Point", "coordinates": [5.48168, 51.44931]},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [[5.481, 51.449], [5.482, 51.449], [5.482, 51.45], [5.481, 51.449]]
+                ],
+            },
             "properties": {},
         },
         "geo_point_2d": {"lon": 5.48168, "lat": 51.44931},
@@ -41,30 +46,26 @@ def collection(*records: dict) -> ParkingCollection:
             ParkingSpot(
                 str(row["objectid"]),
                 row,
-                Geometry(
-                    coordinates=row["geo_shape"]["geometry"]["coordinates"],
-                    type=row["geo_shape"]["geometry"]["type"],
-                ),
-                ParkingData(row["type_en_merk"], row["straat"], row["aantal"]),
+                Geometry([row["geo_point_2d"]["lon"], row["geo_point_2d"]["lat"]]),
+                ParkingData(row["type"], row["straatnaam"], row["type_parkeerplaats"]),
             )
             for row in records
         ],
         len(records),
         1,
-        "2026-09-15T13:42:49+00:00",
+        "2026-12-11T13:26:29+00:00",
     )
 
 
 class EindhovenTests(unittest.IsolatedAsyncioTestCase):
     """Use the real exporter and mapper with source-package objects."""
 
-    async def test_complete_export_preserves_source_without_claiming_general_access(
+    async def test_complete_export_preserves_general_parking_polygons(
         self,
     ) -> None:
         """The package owns retrieval; the collector keeps raw claims and unknowns."""
         first, second = source_record(), source_record(15627)
-        second["aantal"] = None
-        second["straat"] = None
+        second["straatnaam"] = None
         with (
             tempfile.TemporaryDirectory() as directory,
             patch("app.cities.netherlands.eindhoven.ODPEindhoven") as factory,
@@ -84,8 +85,8 @@ class EindhovenTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(data["records"][0]["external_id"], "15626")
         self.assertEqual(data["records"][0]["geometry"], first["geo_shape"]["geometry"])
         self.assertEqual(data["records"][0]["source_attributes"], first)
-        self.assertEqual(data["records"][0]["number"], 1)
-        self.assertEqual(data["records"][0]["access_category"], "unknown")
+        self.assertIsNone(data["records"][0]["number"])
+        self.assertEqual(data["records"][0]["access_category"], "general")
         self.assertIsNone(data["records"][0]["source_updated_at"])
         self.assertIsNone(data["records"][1]["number"])
         self.assertIsNone(data["records"][1]["street"])
@@ -124,16 +125,20 @@ class EindhovenTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(output.read_bytes(), b"last good")
 
     def test_invalid_source_values_are_not_silently_mapped(self) -> None:
-        """Reject invented IDs, lossy counts, non-points and scope changes."""
+        """Reject invented IDs, reserved spaces, invalid polygons and scope changes."""
         changes = [
             {"objectid": True},
             {"objectid": "15626"},
             {"objectid": 0},
-            {"aantal": -1},
-            {"aantal": 1.5},
-            {"aantal": True},
-            {"type_en_merk": "Parkeerplaats"},
-            {"straat": 3},
+            {"type": "e6b"},
+            {"type_parkeerplaats": "Gehandicaptenparkeerplaats op kenteken"},
+            {
+                "geo_shape": {
+                    "geometry": {"type": "Point", "coordinates": [5.48, 51.44]}
+                }
+            },
+            {"geo_shape": {"geometry": {"type": "Polygon", "coordinates": []}}},
+            {"straatnaam": 3},
         ]
         for change in changes:
             with (
@@ -150,6 +155,6 @@ class EindhovenTests(unittest.IsolatedAsyncioTestCase):
             [5, float("nan")],
         ):
             item = deepcopy(source_record())
-            item["geo_shape"]["geometry"]["coordinates"] = coordinates
+            item["geo_shape"]["geometry"]["coordinates"][0][1] = coordinates
             with self.subTest(coordinates=coordinates), self.assertRaises(ValueError):
                 Municipality().normalize(item)

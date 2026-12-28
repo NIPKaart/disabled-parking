@@ -1,22 +1,21 @@
-"""Collect Eindhoven's declared disabled-parking selection for source review."""
+"""Collect Eindhoven's general disabled parking polygons."""
 
 from __future__ import annotations
 
-import math
 from typing import Any
 
 from eindhoven import ODPEindhoven, ParkingSpot, ParkingType
 from eindhoven.exceptions import ODPEindhovenError
 
 from app.cities import City
-from app.records import Collection, SourceError, capacity
+from app.records import Collection, SourceError, polygon
 
-PARKING_TYPE = "Parkeerplaats Gehandicapten"
+PARKING_TYPE = "Algemene gehandicaptenparkeerplaats"
 MAX_RECORDS = 9900
 
 
 class Municipality(City):
-    """Preserve source values without claiming unverified general access."""
+    """Keep original E6a polygons and exclude plate-specific parking."""
 
     def __init__(self) -> None:
         """Initialize the existing municipality identity."""
@@ -59,7 +58,7 @@ class Municipality(City):
         return record
 
     def normalize(self, item: dict[str, Any]) -> dict[str, Any]:
-        """Retain original object IDs and Points; unknown access stays unknown."""
+        """Keep the original object ID, polygon rings and source claims."""
         object_id = item["objectid"]
         if (
             not isinstance(object_id, int)
@@ -68,40 +67,23 @@ class Municipality(City):
         ):
             msg = "Invalid Eindhoven objectid"
             raise ValueError(msg)
-        if item["type_en_merk"] != PARKING_TYPE:
+        if item["type"] != "e6a" or item["type_parkeerplaats"] != PARKING_TYPE:
             msg = "Unexpected Eindhoven parking category"
             raise ValueError(msg)
         geometry = item["geo_shape"]["geometry"]
         if not isinstance(geometry, dict):
             msg = "Expected an Eindhoven geometry object"
             raise TypeError(msg)
-        point = geometry.get("coordinates")
-        if (
-            geometry.get("type") != "Point"
-            or not isinstance(point, list)
-            or len(point) != 2
-        ):
-            msg = "Expected an Eindhoven WGS84 Point"
-            raise ValueError(msg)
-        for value, bound in zip(point, (180, 90), strict=True):
-            if (
-                isinstance(value, bool)
-                or not isinstance(value, (int, float))
-                or not math.isfinite(value)
-                or not -bound <= value <= bound
-            ):
-                msg = "Invalid Eindhoven WGS84 coordinate"
-                raise ValueError(msg)
-        street = item["straat"]
+        street = item["straatnaam"]
         if street is not None and (not isinstance(street, str) or len(street) > 255):
             msg = "Invalid Eindhoven street"
             raise ValueError(msg)
         return {
             "external_id": str(object_id),
-            "geometry": geometry,
-            "number": capacity(item["aantal"]),
+            "geometry": polygon(geometry),
+            "number": None,
             "street": street,
-            "access_category": "unknown",
+            "access_category": "general",
             "orientation": None,
             "source_attributes": item.copy(),
             "source_updated_at": None,

@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import json
-import math
 from typing import Any
 
 import aiohttp
 
 from app.cities import City
-from app.records import Collection, SourceError
+from app.records import Collection, SourceError, polygon
 
 SOURCE_URL = "https://maps.groningen.nl/geoserver/geo_info/ows"
 FEATURE_TYPE = "geo_info:Parkeervakken gemeente Groningen"
@@ -135,7 +134,7 @@ class Municipality(City):
         ):
             message = "Invalid Groningen identity or personal/unknown selection"
             raise ValueError(message)
-        geometry = Municipality.geometry(feature["geometry"])
+        geometry = polygon(feature["geometry"])
         street = attributes.get("STRAATNAAM")
         if street is not None and (not isinstance(street, str) or len(street) > 255):
             message = "Invalid Groningen street"
@@ -150,28 +149,3 @@ class Municipality(City):
             "source_attributes": attributes.copy(),
             "source_updated_at": None,
         }
-
-    @staticmethod
-    def geometry(geometry: dict[str, Any]) -> dict[str, Any]:
-        """Validate every original WGS84 ring without deriving a centroid."""
-        if geometry.get("type") != "Polygon" or not geometry.get("coordinates"):
-            message = "Expected an original Groningen polygon"
-            raise ValueError(message)
-        for ring in geometry["coordinates"]:
-            if not isinstance(ring, list) or len(ring) < 4 or ring[0] != ring[-1]:
-                message = "Invalid Groningen polygon ring"
-                raise ValueError(message)
-            for point in ring:
-                if not isinstance(point, list) or len(point) != 2:
-                    message = "Invalid Groningen position"
-                    raise ValueError(message)
-                for value, bound in zip(point, (180, 90), strict=True):
-                    if (
-                        isinstance(value, bool)
-                        or not isinstance(value, (int, float))
-                        or not math.isfinite(value)
-                        or not -bound <= value <= bound
-                    ):
-                        message = "Invalid Groningen WGS84 coordinate"
-                        raise ValueError(message)
-        return geometry

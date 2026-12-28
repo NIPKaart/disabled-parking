@@ -294,13 +294,13 @@ DATASETS = {
         source=eindhoven.Municipality,
         # The source says public domain but identifies no verified SPDX licence.
         description=SourceDescription(
-            name="Eindhoven gehandicaptenparkeerplaatsen",
+            name="Eindhoven algemene gehandicaptenparkeerplaatsen",
             publisher="Gemeente Eindhoven",
             source_url="https://data.eindhoven.nl/explore/dataset/parkeerplaatsen/",
             licence=None,
             terms_url="https://data.eindhoven.nl/explore/dataset/parkeerplaatsen/information/",
             attribution=(
-                "Gemeente Eindhoven; parkeerplaatsen, type Parkeerplaats Gehandicapten."
+                "Gemeente Eindhoven, algemene gehandicaptenparkeerplaatsen (E6a)."
             ),
             country="NL",
             subdivision="NL-NB",

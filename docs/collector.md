@@ -22,7 +22,7 @@ Namur selects the public-road `PMR` records from the city's point dataset. The c
 
 Amsterdam uses the source `id`, selects general E6a bays and maps orientation to `perpendicular`, `parallel` or `angle`.
 
-Eindhoven delivers points with `access_category` set to `unknown` and no orientation.
+Eindhoven selects general E6a parking only and delivers original polygons from `geo_shape`. The package point from `geo_point_2d` remains in the raw claims. Capacity, orientation and observation date are unknown.
 
 Groningen uses the city's licensed WFS directly; there is no existing reusable Groningen package. It selects `TYPE='gehandicapten algemeen' AND ETYPE='E06'`, preserving all polygon rings and source claims. Personally reserved and unknown categories are excluded. Capacity and record-update dates remain unknown. The whole bounded selection must match the WFS counts and a repeated fetch of all claims; only the request-dependent feature IDs may change. IDs are preserved as received, never manufactured from coordinates. Core's municipal identity reconciliation must deploy before this collector is enabled: it retains parking UUIDs and requires explicit review for uncertain links. The source describes monthly updates and coverage of the schilwijken; daily delivery does not establish daily source observations. Source verification and two real delivery identities are recorded in the PR for [#811](https://github.com/NIPKaart/disabled-parking/issues/811).
 
@@ -63,7 +63,7 @@ Use one compact assessment per source: dataset and check date, then a table with
 
 [Dortmund's assessment](dortmund-source-review.md) documents the municipal API used by `de-dortmund` (`oeffentlich-all`). The collector calls `ODPDortmund.parking_collection(access_type=AccessType.PUBLIC)` for `zugang='öffentlich'`, keeps the full portal `recordid` and leaves capacity, orientation and observation date unknown. Core reconciles identity changes. There is no regional fallback. The NRW export omitted 268 of the city's 368 public points.
 
-[Eindhoven's assessment](eindhoven-source-review.md) records accepted public-domain reuse, original IDs and unknown access/currency. Intake and publication use core's existing source approval and review. Dataset IDs have no legacy aliases or automatic migration.
+[Eindhoven's assessment](eindhoven-source-review.md) records accepted public-domain reuse, the E6a selection and the change from points to polygons. The updated source description requires reapproval in core. Dataset IDs have no legacy aliases or automatic migration.
 
 [Stockholm's assessment](stockholm-source-review.md) records the complete 2,294-record source check, real private-R2 delivery and isolated core acceptance. Stockholm retains the feature `id`, original regulation lines and unknown access/capacity/currency; one collapsed component requires explicit geometry review in core. Configure `STOCKHOLM_API_KEY` for collection. Stockholm uses the published package release v2.0.1; the core companion must land before merging/deploying this collector integration.
 
