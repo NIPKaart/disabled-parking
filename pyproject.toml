@@ -3,8 +3,8 @@ name = "disabled-parking"
 version = "0.0.0"
 description = "A tool to fetch and upload disabled parking data to NIPKaart."
 requires-python = ">=3.14,<4.0"
-authors = [{ name = "NIPKaart", email = "hello@nipkaart.nl" }]
-maintainers = [{ name = "Klaas Schoute", email = "hello@student-techlife.com" }]
+authors = [{ name = "Klaas Schoute" }]
+maintainers = [{ name = "NIPKaart", email = "hello@nipkaart.nl" }]
 license = "MIT"
 readme = "README.md"
 keywords = ["disabled", "parking", "nipkaart", "locations", "api"]
