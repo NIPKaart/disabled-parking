@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
 from app.cities.belgium import antwerpen, namur
-from app.cities.germany import dortmund, koeln
+from app.cities.germany import dortmund, gelsenkirchen, koeln
 from app.cities.netherlands import amsterdam, arnhem, den_haag, eindhoven, groningen
 from app.cities.sweden import stockholm
 
@@ -335,6 +335,34 @@ DATASETS = {
             municipality_code="92094",
             municipality_name="Namur",
             bounds=(4.70, 50.35, 5.05, 50.60),
+            expected_interval_hours=24,
+        ),
+    ),
+}
+
+# Local review only. The scheduler and R2 collector iterate DATASETS.
+REVIEW_DATASETS = {
+    "gelsenkirchen": Dataset(
+        code="de-gelsenkirchen",
+        selection="behindertenparkplatz-all",
+        source=gelsenkirchen.Municipality,
+        description=SourceDescription(
+            name="Behindertenparkplätze der Stadt Gelsenkirchen",
+            publisher="Geodatenmanagement der Stadt Gelsenkirchen",
+            source_url="https://gelsenkirchen.opendata.ruhr/dataset/behindertenparkplatze-der-stadt-gelsenkirchen",
+            licence="DL-DE-ZERO-2.0",
+            terms_url="https://www.govdata.de/dl-de/zero-2-0",
+            attribution=(
+                "Stadt Gelsenkirchen, Behindertenparkplätze, "
+                "Datenlizenz Deutschland - Zero 2.0. "
+                "Genormaliseerd door NIPKaart. Capaciteit en meetdatum onbekend."
+            ),
+            country="DE",
+            subdivision="DE-NW",
+            municipality_scheme="de-ags",
+            municipality_code="05513000",
+            municipality_name="Gelsenkirchen",
+            bounds=gelsenkirchen.BOUNDS,
             expected_interval_hours=24,
         ),
     ),

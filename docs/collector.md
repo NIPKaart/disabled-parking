@@ -18,6 +18,8 @@ Deliveries use `nipkaart-municipal-2`. Each file carries a `source` block from t
 
 ## Source selections
 
+[Gelsenkirchen](gelsenkirchen-source-review.md) uses the municipal OGC API directly. Its entry in `REVIEW_DATASETS` is available only to the local exporter. The scheduler and R2 collector continue to use `DATASETS` for municipal delivery.
+
 Namur selects the public-road `PMR` records from the city's point dataset. The complete selection covers the published agglomeration, not the entire municipality. Original `identifiant` values are kept; long-term ID stability is not guaranteed by the publisher. General PMR access requires the appropriate parking card and does not imply current availability. Capacity and orientation remain unknown. Original parking-zone hours, dimensions and other claims are preserved in `source_attributes`; they are context, not automatically interpreted as PMR restrictions. `source_updated_at` uses `date_modif`, not portal processing time. The list is indicative and on-site signs remain authoritative.
 
 Amsterdam uses the source `id`, selects general E6a bays and maps orientation to `perpendicular`, `parallel` or `angle`.
