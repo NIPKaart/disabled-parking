@@ -9,6 +9,7 @@ license = "MIT"
 readme = "README.md"
 keywords = ["disabled", "parking", "nipkaart", "locations", "api"]
 dependencies = [
+  "aiohttp>=3.12,<4",
   "boto3>=1.40,<2",
   "ijson>=3.4,<4",
   "python-dotenv>=1.0.0,<2.0.0",
