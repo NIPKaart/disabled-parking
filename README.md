@@ -37,7 +37,7 @@ uv run python export.py --help
 uv run python export.py --city dortmund --output /tmp/dortmund.json
 ```
 
-Replace `dortmund` with any `--city` value shown by `--help` and choose an output path. The CLI also lists local review datasets. [Gelsenkirchen](docs/gelsenkirchen-source-review.md) is available through `export.py` only. For Stockholm, set `STOCKHOLM_API_KEY` in the process environment. The `ndw` option exports [location proposals](#ndw-location-proposal-delivery).
+Replace `dortmund` with any `--city` value shown by `--help` and choose an output path. The CLI also lists local review datasets. [Bielefeld](docs/bielefeld-source-review.md) and [Gelsenkirchen](docs/gelsenkirchen-source-review.md) are available through `export.py` only. For Stockholm, set `STOCKHOLM_API_KEY` in the process environment. The `ndw` option exports [location proposals](#ndw-location-proposal-delivery).
 
 Exports are for source review; publication requires approval in core. See the [collector documentation](docs/collector.md) for source selections and limitations.
 
