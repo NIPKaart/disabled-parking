@@ -20,7 +20,7 @@ Deliveries use `nipkaart-municipal-2`. Each file carries a `source` block from t
 
 [Düsseldorf](dusseldorf-source-review.md) uses the municipal WFS with `dusseldorf==2.1.0`. It is local-only until the reuse terms for that endpoint are clear.
 
-[Bielefeld](bielefeld-source-review.md) uses municipal WFS 1.1.0 for local review only.
+[Bielefeld](bielefeld-source-review.md) uses municipal WFS 1.1.0 and preserves the original time restrictions.
 
 [Gelsenkirchen](gelsenkirchen-source-review.md) uses the municipal OGC API with a server-side filter for the registered public selection.
 
