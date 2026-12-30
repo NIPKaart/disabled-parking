@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.92340695,
+          51.60297454
+        ]
+      },
+      "properties": {
+        "GmlID": "Behinderten_Parkplaetze__Punkte_.41",
+        "OBJECTID": 41,
+        "Strasse": "Schulze-Delitzsc",
+        "Art": "Behinderten Parkplatz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.94894699,
+          51.53893462
+        ]
+      },
+      "properties": {
+        "GmlID": "Behinderten_Parkplaetze__Punkte_.44",
+        "OBJECTID": 44,
+        "Strasse": "Tannenstraße",
+        "Art": "Behinderten Parkplatz"
+      }
+    }
+  ]
+}

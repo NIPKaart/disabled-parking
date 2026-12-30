@@ -6,7 +6,14 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
 from app.cities.belgium import antwerpen, namur
-from app.cities.germany import bielefeld, dortmund, dusseldorf, gelsenkirchen, koeln
+from app.cities.germany import (
+    bielefeld,
+    bottrop,
+    dortmund,
+    dusseldorf,
+    gelsenkirchen,
+    koeln,
+)
 from app.cities.netherlands import amsterdam, arnhem, den_haag, eindhoven, groningen
 from app.cities.sweden import stockholm
 
@@ -342,6 +349,30 @@ DATASETS = {
 
 # Local review only. The scheduler and R2 collector iterate DATASETS.
 REVIEW_DATASETS = {
+    "bottrop": Dataset(
+        code="de-bottrop",
+        selection="behindertenparkplaetze-punkte",
+        source=bottrop.Municipality,
+        description=SourceDescription(
+            name="Behindertenparkplätze in Bottrop",
+            publisher="Stadt Bottrop - Amt für Informationsverarbeitung (12)",
+            source_url="https://opendata.ruhr/dataset/behindertenparkplatze-in-bottrop",
+            licence="DL-DE-ZERO-2.0",
+            terms_url="https://www.govdata.de/dl-de/zero-2-0",
+            attribution=(
+                "Stadt Bottrop, Behindertenparkplätze in Bottrop, "
+                "Datenlizenz Deutschland - Zero - Version 2.0. "
+                "Punktlayer durch NIPKaart ausgewählt und normalisiert."
+            ),
+            country="DE",
+            subdivision="DE-NW",
+            municipality_scheme="de-ags",
+            municipality_code="05512000",
+            municipality_name="Bottrop",
+            bounds=(6.85, 51.49, 7.02, 51.64),
+            expected_interval_hours=24,
+        ),
+    ),
     "dusseldorf": Dataset(
         code="de-duesseldorf",
         selection="behplz-general",
