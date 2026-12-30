@@ -25,7 +25,7 @@ def response(data: dict) -> MagicMock:
 
 
 class GelsenkirchenTests(unittest.IsolatedAsyncioTestCase):
-    """Check page continuity, feature identity and atomic local review."""
+    """Check page continuity, feature identity and atomic export."""
 
     def setUp(self) -> None:
         """Split the reduced real fixture into two pages."""
@@ -41,8 +41,8 @@ class GelsenkirchenTests(unittest.IsolatedAsyncioTestCase):
         session.return_value.__aenter__.return_value = MagicMock(get=self.get)
 
     async def test_complete_export(self) -> None:
-        """Retain the held address without asserting general access or capacity."""
-        self.assertNotIn("gelsenkirchen", DATASETS)
+        """Request the reviewed selection on every page and preserve source points."""
+        self.assertIn("gelsenkirchen", DATASETS)
         self.get.side_effect = [response(self.first), response(self.last)]
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "snapshot.json"
@@ -52,8 +52,17 @@ class GelsenkirchenTests(unittest.IsolatedAsyncioTestCase):
         for start, call in zip((0, 2), self.get.call_args_list, strict=True):
             self.assertEqual(call.args, (gelsenkirchen.URL,))
             self.assertEqual(
-                call.kwargs["params"], {"f": "json", "limit": 2, "startIndex": start}
+                call.kwargs["params"],
+                {
+                    "f": "json",
+                    "limit": 2,
+                    "startIndex": start,
+                    "filter": "ID <> 126696",
+                    "filter-lang": "cql2-text",
+                },
             )
+        self.assertEqual(payload["dataset"], "de-gelsenkirchen-public")
+        self.assertEqual(payload["selection"], "reviewed-public")
         self.assertEqual(payload["source_count"], 3)
         self.assertEqual(payload["source"]["licence"], "DL-DE-ZERO-2.0")
         self.assertEqual(payload["source"]["area"]["municipality"]["code"], "05513000")
@@ -65,10 +74,7 @@ class GelsenkirchenTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(row["street"], feature["properties"]["Strasse"])
             self.assertIsNone(row["number"])
             self.assertIsNone(row["source_updated_at"])
-            self.assertEqual(
-                row["access_category"],
-                "unknown" if feature["properties"]["ID"] == 126696 else "general",
-            )
+            self.assertEqual(row["access_category"], "general")
 
     async def test_repeated_full_page(self) -> None:
         """Detect a server ignoring startIndex even when page sizes agree."""
@@ -99,6 +105,18 @@ class GelsenkirchenTests(unittest.IsolatedAsyncioTestCase):
                 ],
             },
         ]
+        for change in (
+            {"ID": 126696},
+            {"Name": "Privatfläche"},
+            {"Zugang": "Nur Besucher"},
+        ):
+            properties = {**feature["properties"], **change}
+            point = {
+                **feature,
+                "properties": properties,
+                "id": f"behindertenparkplatz.{properties['ID']}",
+            }
+            cases.append({**self.last, "features": [point]})
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "snapshot.json"
             output.write_bytes(b"previous")

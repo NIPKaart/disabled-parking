@@ -20,7 +20,9 @@ Deliveries use `nipkaart-municipal-2`. Each file carries a `source` block from t
 
 [Düsseldorf](dusseldorf-source-review.md) uses the municipal WFS with `dusseldorf==2.1.0`. It is local-only until the reuse terms for that endpoint are clear.
 
-[Bielefeld](bielefeld-source-review.md) uses municipal WFS 1.1.0 and [Gelsenkirchen](gelsenkirchen-source-review.md) uses the municipal OGC API. Both entries in `REVIEW_DATASETS` are available only to the local exporter. The scheduler and R2 collector continue to use `DATASETS` for municipal delivery.
+[Bielefeld](bielefeld-source-review.md) uses municipal WFS 1.1.0 for local review only.
+
+[Gelsenkirchen](gelsenkirchen-source-review.md) uses the municipal OGC API with a server-side filter for the registered public selection.
 
 [Bottrop](https://github.com/NIPKaart/disabled-parking/issues/859) is available for local review with `uv run python export.py --city bottrop --output /tmp/bottrop.json`. Use the [municipal WFS](https://opendata.ruhr/dataset/behindertenparkplatze-in-bottrop) point layer only (Stadt Bottrop, [DL-DE-ZERO 2.0](https://www.govdata.de/dl-de/zero-2-0)). The fixture contains two original points. Keep the full `GmlID` because polygon numbers overlap. Access and capacity are unknown. Keep delivery disabled pending confirmation of access restrictions and ID stability across revisions.
 

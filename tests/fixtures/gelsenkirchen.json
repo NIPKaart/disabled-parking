@@ -61,6 +61,64 @@
     },
     {
       "type": "Feature",
+      "id": "behindertenparkplatz.126639",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.10144726,
+          51.5034668
+        ]
+      },
+      "geometry_name": "Shape",
+      "properties": {
+        "ID": 126639,
+        "ID2": 126639,
+        "Name": "Behindertenparkplatz Wiehagen 12 - 16, in Höhe des Wendekreises",
+        "ARTID": 123,
+        "ARTBEZ": "Behindertenparkplatz",
+        "Info": "",
+        "PLZ": 45879,
+        "Strasse": "Wiehagen 16",
+        "BezirkId": 5,
+        "Bezirk": "Süd",
+        "StadtteilId": 50,
+        "Stadtteil": "Neustadt",
+        "RegeId": 5010,
+        "REGE": "Neustadt",
+        "Telefon": "",
+        "Fax": "",
+        "EMail": "",
+        "FachID": null,
+        "INTERNET": "",
+        "Parkplaetze": null,
+        "Beh_park": null,
+        "Zugang": null,
+        "Innerhalb": null,
+        "WC": null,
+        "Sonstiges": null,
+        "GK2_RECHTS": null,
+        "GK2_HOCH": null,
+        "Bemerkung": null,
+        "Y": 5707523.61868,
+        "X": 368231.6573,
+        "Feld_1": null,
+        "Feld_2": null,
+        "Feld_3": null,
+        "Feld_4": null,
+        "Inklusion": 0,
+        "WEinheit": null,
+        "Internetbeschreibung": "",
+        "Schlagworte": null,
+        "KATIDs": null,
+        "KATBEZs": null,
+        "Traeger": "Sonstiges",
+        "FotoVorhanden": true,
+        "Bild_ID": "8859,10660",
+        "ArtSynonyme": "Barrierefreies Parken"
+      }
+    },
+    {
+      "type": "Feature",
       "id": "behindertenparkplatz.126640",
       "geometry": {
         "type": "Point",
@@ -116,70 +174,20 @@
         "Bild_ID": "8860,10661",
         "ArtSynonyme": "Barrierefreies Parken"
       }
-    },
-    {
-      "type": "Feature",
-      "id": "behindertenparkplatz.126696",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          7.05316445,
-          51.60397337
-        ]
-      },
-      "geometry_name": "Shape",
-      "properties": {
-        "ID": 126696,
-        "ID2": 126696,
-        "Name": "Behindertenparkplatz Oberfeldinger Straße ggü. Marktfläche (Privatfläche)",
-        "ARTID": 123,
-        "ARTBEZ": "Behindertenparkplatz",
-        "Info": "",
-        "PLZ": 45896,
-        "Strasse": "Oberfeldinger Straße 26",
-        "BezirkId": 2,
-        "Bezirk": "Nord",
-        "StadtteilId": 22,
-        "Stadtteil": "Hassel",
-        "RegeId": 2220,
-        "REGE": "Hassel-Nord",
-        "Telefon": "",
-        "Fax": "",
-        "EMail": "",
-        "FachID": null,
-        "INTERNET": "",
-        "Parkplaetze": null,
-        "Beh_park": null,
-        "Zugang": null,
-        "Innerhalb": null,
-        "WC": null,
-        "Sonstiges": null,
-        "GK2_RECHTS": null,
-        "GK2_HOCH": null,
-        "Bemerkung": null,
-        "Y": 5718787.96932,
-        "X": 365178.42965,
-        "Feld_1": null,
-        "Feld_2": null,
-        "Feld_3": null,
-        "Feld_4": null,
-        "Inklusion": 0,
-        "WEinheit": null,
-        "Internetbeschreibung": "",
-        "Schlagworte": null,
-        "KATIDs": null,
-        "KATBEZs": null,
-        "Traeger": "Sonstiges",
-        "FotoVorhanden": true,
-        "Bild_ID": "8916,10582",
-        "ArtSynonyme": "Barrierefreies Parken"
-      }
     }
   ],
   "totalFeatures": 3,
   "numberMatched": 3,
   "numberReturned": 3,
-  "timeStamp": "2026-12-29T16:09:19.425Z",
+  "timeStamp": "2026-12-30T14:50:29.971Z",
+  "links": [
+    {
+      "title": "next page",
+      "type": "application/json",
+      "rel": "next",
+      "href": "https://maps.gelsenkirchen.de/geoserver/infrastrukturdatenbank/ogc/features/v1/collections/behindertenparkplatz/items?f=json&limit=3&filter=ID%20%3C%3E%20126696&filter-lang=cql2-text&startIndex=3"
+    }
+  ],
   "crs": {
     "type": "name",
     "properties": {

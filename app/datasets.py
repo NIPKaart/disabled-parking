@@ -345,6 +345,30 @@ DATASETS = {
             expected_interval_hours=24,
         ),
     ),
+    "gelsenkirchen": Dataset(
+        code="de-gelsenkirchen-public",
+        selection="reviewed-public",
+        source=gelsenkirchen.Municipality,
+        description=SourceDescription(
+            name="Behindertenparkplätze der Stadt Gelsenkirchen",
+            publisher="Geodatenmanagement der Stadt Gelsenkirchen",
+            source_url="https://gelsenkirchen.opendata.ruhr/dataset/behindertenparkplatze-der-stadt-gelsenkirchen",
+            licence="DL-DE-ZERO-2.0",
+            terms_url="https://www.govdata.de/dl-de/zero-2-0",
+            attribution=(
+                "Stadt Gelsenkirchen, Behindertenparkplätze, "
+                "Datenlizenz Deutschland - Zero 2.0. "
+                "Genormaliseerd door NIPKaart. Capaciteit en meetdatum onbekend."
+            ),
+            country="DE",
+            subdivision="DE-NW",
+            municipality_scheme="de-ags",
+            municipality_code="05513000",
+            municipality_name="Gelsenkirchen",
+            bounds=gelsenkirchen.BOUNDS,
+            expected_interval_hours=24,
+        ),
+    ),
 }
 
 # Local review only. The scheduler and R2 collector iterate DATASETS.
@@ -418,30 +442,6 @@ REVIEW_DATASETS = {
             municipality_code="05711000",
             municipality_name="Bielefeld",
             bounds=bielefeld.BOUNDS,
-            expected_interval_hours=24,
-        ),
-    ),
-    "gelsenkirchen": Dataset(
-        code="de-gelsenkirchen",
-        selection="behindertenparkplatz-all",
-        source=gelsenkirchen.Municipality,
-        description=SourceDescription(
-            name="Behindertenparkplätze der Stadt Gelsenkirchen",
-            publisher="Geodatenmanagement der Stadt Gelsenkirchen",
-            source_url="https://gelsenkirchen.opendata.ruhr/dataset/behindertenparkplatze-der-stadt-gelsenkirchen",
-            licence="DL-DE-ZERO-2.0",
-            terms_url="https://www.govdata.de/dl-de/zero-2-0",
-            attribution=(
-                "Stadt Gelsenkirchen, Behindertenparkplätze, "
-                "Datenlizenz Deutschland - Zero 2.0. "
-                "Genormaliseerd door NIPKaart. Capaciteit en meetdatum onbekend."
-            ),
-            country="DE",
-            subdivision="DE-NW",
-            municipality_scheme="de-ags",
-            municipality_code="05513000",
-            municipality_name="Gelsenkirchen",
-            bounds=gelsenkirchen.BOUNDS,
             expected_interval_hours=24,
         ),
     ),
