@@ -1,4 +1,4 @@
-"""Read Bottrop's municipal WFS point layer for local review only."""
+"""Read Bottrop's municipal WFS point layer."""
 
 import json
 from typing import Any

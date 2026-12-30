@@ -37,7 +37,7 @@ class BottropTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_local_points(self) -> None:
         """Retain the original point IDs and unknown access."""
-        self.assertNotIn("bottrop", DATASETS)
+        self.assertIn("bottrop", DATASETS)
         self.get.side_effect = [response(HITS), response(POINTS)]
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "snapshot.json"
