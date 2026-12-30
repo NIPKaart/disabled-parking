@@ -39,7 +39,7 @@ class BielefeldTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_export(self) -> None:
         """Transform positions without rewriting the time window or splitting bays."""
-        self.assertNotIn("bielefeld", DATASETS)
+        self.assertIn("bielefeld", DATASETS)
         self.get.side_effect = [response(HITS), response(GML)]
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "snapshot.json"
@@ -71,9 +71,7 @@ class BielefeldTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(row["number"], 2)
         self.assertIsNone(row["source_updated_at"])
         self.assertEqual(row["geometry"]["type"], "Point")
-        x, y = row["geometry"]["coordinates"]
-        self.assertAlmostEqual(x, 8.54249374, places=7)
-        self.assertAlmostEqual(y, 52.02653492, places=7)
+        self.assertEqual(row["geometry"]["coordinates"], [8.54249374, 52.02653492])
 
     def test_capacity(self) -> None:
         """Distinguish zero and unknown while retaining the original value."""

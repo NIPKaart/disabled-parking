@@ -69,7 +69,8 @@ def point(row: Element, transformer: Transformer) -> dict[str, Any]:
     if not (west <= lon <= east_bound and south <= lat <= north_bound):
         msg = "Bielefeld point outside the reviewed bounds"
         raise ValueError(msg)
-    return {"type": "Point", "coordinates": [lon, lat]}
+    # Avoid point identity conflicts from insignificant projection differences.
+    return {"type": "Point", "coordinates": [round(lon, 8), round(lat, 8)]}
 
 
 def normalize(member: Element, transformer: Transformer) -> dict[str, Any]:

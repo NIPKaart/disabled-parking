@@ -369,6 +369,30 @@ DATASETS = {
             expected_interval_hours=24,
         ),
     ),
+    "bielefeld": Dataset(
+        code="de-bielefeld",
+        selection="parken-schwerbehinderte-p-all",
+        source=bielefeld.Municipality,
+        description=SourceDescription(
+            name="Schwerbehindertenparkplätze",
+            publisher="Stadt Bielefeld - Amt für Verkehr",
+            source_url="https://open-data.bielefeld.de/dataset/schwerbehindertenparkpl%C3%A4tze",
+            licence="CC-BY-4.0",
+            terms_url="https://creativecommons.org/licenses/by/4.0/",
+            attribution=(
+                "Stadt Bielefeld - Amt für Verkehr, Schwerbehindertenparkplätze, "
+                "CC BY 4.0. NIPKaart hat die Koordinaten von EPSG:25832 nach "
+                "EPSG:4326 transformiert und die Felder normalisiert."
+            ),
+            country="DE",
+            subdivision="DE-NW",
+            municipality_scheme="de-ags",
+            municipality_code="05711000",
+            municipality_name="Bielefeld",
+            bounds=bielefeld.BOUNDS,
+            expected_interval_hours=24,
+        ),
+    ),
 }
 
 # Local review only. The scheduler and R2 collector iterate DATASETS.
@@ -418,30 +442,6 @@ REVIEW_DATASETS = {
             municipality_code="05111000",
             municipality_name="Düsseldorf",
             bounds=dusseldorf.BOUNDS,
-            expected_interval_hours=24,
-        ),
-    ),
-    "bielefeld": Dataset(
-        code="de-bielefeld",
-        selection="parken-schwerbehinderte-p-all",
-        source=bielefeld.Municipality,
-        description=SourceDescription(
-            name="Schwerbehindertenparkplätze",
-            publisher="Stadt Bielefeld - Amt für Verkehr",
-            source_url="https://open-data.bielefeld.de/dataset/schwerbehindertenparkpl%C3%A4tze",
-            licence="CC-BY-4.0",
-            terms_url="https://creativecommons.org/licenses/by/4.0/",
-            attribution=(
-                "Stadt Bielefeld - Amt für Verkehr, Schwerbehindertenparkplätze, "
-                "CC BY 4.0. NIPKaart hat die Koordinaten von EPSG:25832 nach "
-                "EPSG:4326 transformiert und die Felder normalisiert."
-            ),
-            country="DE",
-            subdivision="DE-NW",
-            municipality_scheme="de-ags",
-            municipality_code="05711000",
-            municipality_name="Bielefeld",
-            bounds=bielefeld.BOUNDS,
             expected_interval_hours=24,
         ),
     ),
