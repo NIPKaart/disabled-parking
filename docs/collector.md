@@ -18,7 +18,7 @@ Deliveries use `nipkaart-municipal-2`. Each file carries a `source` block from t
 
 ## Source selections
 
-[Düsseldorf](dusseldorf-source-review.md) uses the municipal WFS with the complete collection client. It is local-only until the reuse terms for that endpoint are clear. Keep the collector on a reviewed release of the package before enabling scheduled delivery.
+[Düsseldorf](dusseldorf-source-review.md) uses the municipal WFS with `dusseldorf==2.1.0`. It is local-only until the reuse terms for that endpoint are clear.
 
 [Bielefeld](bielefeld-source-review.md) uses municipal WFS 1.1.0 and [Gelsenkirchen](gelsenkirchen-source-review.md) uses the municipal OGC API. Both entries in `REVIEW_DATASETS` are available only to the local exporter. The scheduler and R2 collector continue to use `DATASETS` for municipal delivery.
 

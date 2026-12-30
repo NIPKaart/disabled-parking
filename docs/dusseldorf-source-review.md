@@ -19,6 +19,6 @@ Leave `licence` null and keep this selection out of the scheduler and private R2
 
 ## Reproduce
 
-Run `uv sync --locked` and `uv run python export.py --city dusseldorf --output /tmp/dusseldorf.json`. Replace the temporary [client pin](https://github.com/klaasnicolaas/python-dusseldorf/pull/1324) with a tested PyPI release before merging the collector. No municipal data fixture is committed.
+Run `uv sync --locked` and `uv run python export.py --city dusseldorf --output /tmp/dusseldorf.json`. The locked [dusseldorf 2.1.0](https://pypi.org/project/dusseldorf/2.1.0/) client verifies the collection before export. No municipal data fixture is committed.
 
 In a dedicated core test checkout with PostgreSQL/PostGIS, set `DUESSELDORF_ACCEPTANCE_FILE=/tmp/dusseldorf.json` for `vendor/bin/pest tests/Feature/SourceDiscoveryTest.php --filter='German municipal'`. Isolated discovery, manual approval, initial publication and repeat intake passed against simulated S3 responses. The collector retry test uses a mock bucket and temporary test registration. Neither is evidence of real R2 delivery or production publication.
