@@ -1,4 +1,4 @@
-"""Check the Düsseldorf selection and atomic local review path."""
+"""Check the Düsseldorf selection and delivery path."""
 # ruff: noqa: PT009, PT027
 
 import json
@@ -14,7 +14,7 @@ from dusseldorf import (
     ParkingRecord,
 )
 
-from app.datasets import DATASETS, REVIEW_DATASETS
+from app.datasets import DATASETS
 from app.export import export_dataset
 from app.records import SourceError
 from collector import run_once
@@ -48,8 +48,6 @@ class DusseldorfTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_export(self) -> None:
         """Keep unknown, zero, aggregate capacity and original claims distinct."""
-        self.assertNotIn("dusseldorf", DATASETS)
-        self.assertIn("dusseldorf", REVIEW_DATASETS)
         records = (
             point(3, "28 Stellplätze"),
             point(1, None),
@@ -67,7 +65,7 @@ class DusseldorfTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(await export_dataset("dusseldorf", output), 3)
             data = json.loads(output.read_bytes())
         self.assertEqual(data["dataset"], "de-duesseldorf")
-        self.assertIsNone(data["source"]["licence"])
+        self.assertEqual(data["source"]["licence"], "DL-DE-ZERO-2.0")
         self.assertEqual(data["source"]["area"]["municipality"]["code"], "05111000")
         self.assertEqual([row["number"] for row in data["records"]], [None, 0, 28])
         row = data["records"][0]
@@ -107,14 +105,13 @@ class DusseldorfTests(unittest.IsolatedAsyncioTestCase):
 
 
 class DeliveryTests(unittest.TestCase):
-    """Exercise the existing uploader with a temporary in-test registration."""
+    """Exercise the registered selection with a mock bucket."""
 
     def test_retry(self) -> None:
         """Retry the same bytes and UUID after an interrupted upload."""
-        dataset = REVIEW_DATASETS["dusseldorf"]
+        dataset = DATASETS["dusseldorf"]
         with (
             tempfile.TemporaryDirectory() as tmp,
-            patch.dict(DATASETS, dusseldorf=dataset),
             patch.object(
                 ODPDusseldorf,
                 "parking_collection",

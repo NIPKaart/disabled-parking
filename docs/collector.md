@@ -18,7 +18,7 @@ Deliveries use `nipkaart-municipal-2`. Each file carries a `source` block from t
 
 ## Source selections
 
-[Düsseldorf](dusseldorf-source-review.md) uses the municipal WFS with `dusseldorf==2.1.0`. It is local-only until the reuse terms for that endpoint are clear.
+[Düsseldorf](dusseldorf-source-review.md) uses the municipal WFS with `dusseldorf==2.1.0`. Leave the source pending in core until the checks in [#818](https://github.com/NIPKaart/disabled-parking/issues/818) are complete.
 
 [Bielefeld](bielefeld-source-review.md) uses municipal WFS 1.1.0 and preserves the original time restrictions.
 
