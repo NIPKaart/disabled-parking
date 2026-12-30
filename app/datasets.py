@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
 from app.cities.belgium import antwerpen, namur
-from app.cities.germany import bielefeld, dortmund, gelsenkirchen, koeln
+from app.cities.germany import bielefeld, dortmund, dusseldorf, gelsenkirchen, koeln
 from app.cities.netherlands import amsterdam, arnhem, den_haag, eindhoven, groningen
 from app.cities.sweden import stockholm
 
@@ -342,6 +342,30 @@ DATASETS = {
 
 # Local review only. The scheduler and R2 collector iterate DATASETS.
 REVIEW_DATASETS = {
+    "dusseldorf": Dataset(
+        code="de-duesseldorf",
+        selection="behplz-general",
+        source=dusseldorf.Municipality,
+        description=SourceDescription(
+            name="Allgemeine Behindertenparkplätze in Düsseldorf",
+            publisher="Landeshauptstadt Düsseldorf, Amt für Verkehrsmanagement",
+            source_url="https://maps.duesseldorf.de/services/verkehr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=verkehr:behindertenparkplatz&outputFormat=application/json&srsName=EPSG:4326",
+            licence=None,
+            terms_url="https://open.nrw/dataset/allgemeine-behindertenparkplatze-in-dusseldorf-d",
+            attribution=(
+                "Landeshauptstadt Düsseldorf, Amt für Verkehrsmanagement, "
+                "Allgemeine Behindertenparkplätze. Nur zur lokalen Prüfung. "
+                "Nutzungsrechte für den WFS vor Veröffentlichung klären."
+            ),
+            country="DE",
+            subdivision="DE-NW",
+            municipality_scheme="de-ags",
+            municipality_code="05111000",
+            municipality_name="Düsseldorf",
+            bounds=dusseldorf.BOUNDS,
+            expected_interval_hours=24,
+        ),
+    ),
     "bielefeld": Dataset(
         code="de-bielefeld",
         selection="parken-schwerbehinderte-p-all",

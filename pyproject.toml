@@ -28,7 +28,7 @@ cities = [
   "brussel>=0.2.1,<0.3.0",
   "dortmund==0.1.0",
   "dresden>=2.0.0,<3.0.0",
-  "dusseldorf>=2.0.0,<3.0.0",
+  "dusseldorf==2.1.0",
   "eindhoven==8.0.0",
   "hamburg>=5.0.0,<6.0.0",
   "koeln==1.0.0",
