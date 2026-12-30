@@ -28,7 +28,7 @@ cities = [
   "brussel>=0.2.1,<0.3.0",
   "dortmund==0.1.0",
   "dresden>=2.0.0,<3.0.0",
-  "dusseldorf>=2.0.0,<3.0.0",
+  "dusseldorf",
   "eindhoven==8.0.0",
   "hamburg>=5.0.0,<6.0.0",
   "koeln==1.0.0",
@@ -51,6 +51,10 @@ dev = [
 [tool.uv]
 package = false
 default-groups = ["cities", "dev"]
+
+[tool.uv.sources]
+# Temporary review pin until klaasnicolaas/python-dusseldorf#1324 is released.
+dusseldorf = { git = "https://github.com/klaasnicolaas/python-dusseldorf.git", rev = "959ea300a4b3ce43f0e316f9344af645845486a1" }
 
 [tool.pylint.BASIC]
 good-names = [
