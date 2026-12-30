@@ -12,6 +12,7 @@ URL = (
     "features/v1/collections/behindertenparkplatz/items"
 )
 PAGE_SIZE = 100
+EXCLUDED_ID = 126696  # Access to the private forecourt is unresolved (#856).
 BOUNDS = (6.98, 51.47, 7.17, 51.64)
 
 
@@ -57,18 +58,19 @@ def normalize(feature: dict[str, Any]) -> dict[str, Any]:
     ):
         msg = f"Invalid Gelsenkirchen name or address {identifier}"
         raise ValueError(msg)
-    # The city lists public bays, but the object named as private is unclear.
-    uncertain = (
-        identifier == 126696
+    if (
+        identifier == EXCLUDED_ID
         or "privat" in name.casefold()
-        or bool(attributes.get("Zugang"))
-    )
+        or attributes.get("Zugang")
+    ):
+        msg = f"Unverified public access for Gelsenkirchen point {identifier}"
+        raise ValueError(msg)
     return {
         "external_id": feature["id"],
         "geometry": geometry,
         "number": None,
         "street": street,
-        "access_category": "unknown" if uncertain else "general",
+        "access_category": "general",
         "orientation": None,
         "source_attributes": attributes.copy(),
         "source_updated_at": None,
@@ -126,7 +128,13 @@ class Municipality(City):
             async with aiohttp.ClientSession(trust_env=True) as client:
                 while total is None or len(records) < total:
                     start = len(records)
-                    params = {"f": "json", "limit": PAGE_SIZE, "startIndex": start}
+                    params = {
+                        "f": "json",
+                        "limit": PAGE_SIZE,
+                        "startIndex": start,
+                        "filter": f"ID <> {EXCLUDED_ID}",
+                        "filter-lang": "cql2-text",
+                    }
                     async with client.get(
                         URL, params=params, allow_redirects=False
                     ) as response:
