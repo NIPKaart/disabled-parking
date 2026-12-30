@@ -417,10 +417,6 @@ DATASETS = {
             expected_interval_hours=24,
         ),
     ),
-}
-
-# Local review only. The scheduler and R2 collector iterate DATASETS.
-REVIEW_DATASETS = {
     "dusseldorf": Dataset(
         code="de-duesseldorf",
         selection="behplz-general",
@@ -428,13 +424,14 @@ REVIEW_DATASETS = {
         description=SourceDescription(
             name="Allgemeine Behindertenparkplätze in Düsseldorf",
             publisher="Landeshauptstadt Düsseldorf, Amt für Verkehrsmanagement",
-            source_url="https://maps.duesseldorf.de/services/verkehr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=verkehr:behindertenparkplatz&outputFormat=application/json&srsName=EPSG:4326",
-            licence=None,
-            terms_url="https://open.nrw/dataset/allgemeine-behindertenparkplatze-in-dusseldorf-d",
+            source_url="https://opendata.duesseldorf.de/dataset/30461a52-22ed-4f8f-a75b-d22ea8ce8b45/resource/a3b426f0-9bd8-4d07-960f-ad962933aa16",
+            licence="DL-DE-ZERO-2.0",
+            terms_url="https://www.govdata.de/dl-de/zero-2-0",
             attribution=(
                 "Landeshauptstadt Düsseldorf, Amt für Verkehrsmanagement, "
-                "Allgemeine Behindertenparkplätze. Nur zur lokalen Prüfung. "
-                "Nutzungsrechte für den WFS vor Veröffentlichung klären."
+                "Allgemeine Behindertenparkplätze in Düsseldorf, "
+                "Datenlizenz Deutschland - Zero - Version 2.0. "
+                "Von NIPKaart normalisiert."
             ),
             country="DE",
             subdivision="DE-NW",
@@ -446,3 +443,6 @@ REVIEW_DATASETS = {
         ),
     ),
 }
+
+# Local review only. The scheduler and R2 collector iterate DATASETS.
+REVIEW_DATASETS: dict[str, Dataset] = {}
