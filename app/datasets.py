@@ -393,10 +393,6 @@ DATASETS = {
             expected_interval_hours=24,
         ),
     ),
-}
-
-# Local review only. The scheduler and R2 collector iterate DATASETS.
-REVIEW_DATASETS = {
     "bottrop": Dataset(
         code="de-bottrop",
         selection="behindertenparkplaetze-punkte",
@@ -421,6 +417,10 @@ REVIEW_DATASETS = {
             expected_interval_hours=24,
         ),
     ),
+}
+
+# Local review only. The scheduler and R2 collector iterate DATASETS.
+REVIEW_DATASETS = {
     "dusseldorf": Dataset(
         code="de-duesseldorf",
         selection="behplz-general",
