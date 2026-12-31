@@ -206,16 +206,15 @@ wheels = [
 
 [[package]]
 name = "brussel"
-version = "0.2.2"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
-    { name = "pytz" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/67/2a/c71271fd9ed8680f43ec1ba6e83375aac6ee87d7e7bfec162ae0022c48e5/brussel-0.2.2.tar.gz", hash = "sha256:4f3a8e2a39672757c6143eaaeafe30f46350435db63b33a2e1a53e5ce0c7ce69", size = 10145, upload-time = "2023-07-11T21:55:13.897Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/20/08f8705b3503157a0c37234b81d45ba2a54e7edd05168e7ae676d311c515/brussel-2.0.0.tar.gz", hash = "sha256:bed77a19b34635f23a993982e78aec0a3df1becdd37a3487004a9deb5bf3bb9b", size = 8402, upload-time = "2026-12-30T11:41:02.739Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/18/f5/37a4efd29d2a89c5fdc40ec7b4eb9621535cf11748a83d644084cf586148/brussel-0.2.2-py3-none-any.whl", hash = "sha256:029dc5e02fa2caf5dc7baebc90dfcf374d9c6e0b57d16a20e033ad9b243d0722", size = 8413, upload-time = "2023-07-11T21:55:12.479Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/5b/4ac05dace17d7163ab5a77fb00506b603c164090f74fddd2e1fffb39e421/brussel-2.0.0-py3-none-any.whl", hash = "sha256:81f8b134e4c73acd0a7de19413eb910d8c18010651a6f97972f6f81451c338af", size = 9381, upload-time = "2026-12-30T11:41:01.636Z" },
 ]
 
 [[package]]
@@ -411,7 +410,7 @@ cities = [
     { name = "antwerpen", specifier = "==2.0.1" },
     { name = "arnhem", specifier = "==2.0.1" },
     { name = "async-timeout", specifier = ">=4,<6" },
-    { name = "brussel", specifier = ">=0.2.1,<0.3.0" },
+    { name = "brussel", specifier = ">=2.0.0,<2.1.0" },
     { name = "defusedxml", specifier = "==0.7.1" },
     { name = "dortmund", specifier = "==0.1.0" },
     { name = "dresden", specifier = ">=2.0.0,<3.0.0" },
@@ -1100,15 +1099,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz", hash = "sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0", size = 60824, upload-time = "2026-10-01T05:36:10Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/d1/38f3a3405989a89ac18390803e70c6ad7c7760da4f9b83cbeca0c44a0c72/python_dotenv-1.2.4-py3-none-any.whl", hash = "sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc", size = 23266, upload-time = "2026-10-01T05:36:08.633Z" },
-]
-
-[[package]]
-name = "pytz"
-version = "2023.4"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ae/fd/c5bafe60236bc2a464452f916b6a1806257109c8954d6a7d19e5d4fb012f/pytz-2023.4.tar.gz", hash = "sha256:31d4583c4ed539cd037956140d695e42c033a19e984bfce9964a3f7d59bc2b40", size = 319467, upload-time = "2024-01-29T03:49:27.068Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/dd/9b84302ba85ac6d3d3042d3e8698374838bde1c386b4adb1223d7a0efd4e/pytz-2023.4-py2.py3-none-any.whl", hash = "sha256:f90ef520d95e7c46951105338d918664ebfd6f1d995bd7d153127ce90efafa6a", size = 506530, upload-time = "2024-01-29T03:41:21.437Z" },
 ]
 
 [[package]]
