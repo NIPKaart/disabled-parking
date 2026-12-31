@@ -51,6 +51,19 @@ class DatasetTests(unittest.TestCase):
         with patch.object(ndw, "ADMISSION", "rejected"):
             self.assertNotIn("ndw", source_names(local=True))
 
+    def test_rejected_municipal_sources(self) -> None:
+        """Keep rejected sources out of both CLIs, scheduling and pending retries."""
+        client = MagicMock()
+        with tempfile.TemporaryDirectory() as directory:
+            for city in ("bottrop", "dusseldorf"):
+                self.assertEqual(DATASETS[city].admission, "rejected")
+                self.assertNotIn(city, source_names())
+                self.assertNotIn(city, source_names(local=True))
+                with self.assertRaisesRegex(SourceError, "disabled"):
+                    run_once(client, "test", Path(directory), city)
+            self.assertFalse(list(Path(directory).iterdir()))
+        self.assertFalse(client.mock_calls)
+
     def test_admission(self) -> None:
         """Allow local review but prevent pending retries for inactive sources."""
         dataset = DATASETS["amsterdam"]

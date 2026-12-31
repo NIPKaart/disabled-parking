@@ -18,13 +18,13 @@ Deliveries use `nipkaart-municipal-2`. Each file carries a `source` block from t
 
 ## Source selections
 
-[Düsseldorf](dusseldorf-source-review.md) uses the municipal WFS with `dusseldorf==2.1.0`. Leave the source pending in core until the checks in [#818](https://github.com/NIPKaart/disabled-parking/issues/818) are complete.
+[Düsseldorf](dusseldorf-source-review.md) is rejected pending correction of conflicting addresses and clarification of shared coordinates ([#818](https://github.com/NIPKaart/disabled-parking/issues/818)).
 
 [Bielefeld](bielefeld-source-review.md) uses municipal WFS 1.1.0 and preserves the original time restrictions.
 
 [Gelsenkirchen](gelsenkirchen-source-review.md) uses the municipal OGC API with a server-side filter for the registered public selection.
 
-[Bottrop](https://github.com/NIPKaart/disabled-parking/issues/859) delivers only [municipal WFS](https://opendata.ruhr/dataset/behindertenparkplatze-in-bottrop) points to private R2 after deployment (Stadt Bottrop, [DL-DE-ZERO 2.0](https://www.govdata.de/dl-de/zero-2-0)). Preserve the full `GmlID` because polygon numbers overlap. Access and capacity remain unknown. Leave the source pending in core until the checks in #859 are complete.
+[Bottrop](https://github.com/NIPKaart/disabled-parking/issues/859) is rejected because the [municipal WFS](https://opendata.ruhr/dataset/behindertenparkplatze-in-bottrop) does not establish general access for permit holders. Preserve the full point-layer `GmlID` because polygon numbers overlap.
 
 Namur selects the public-road `PMR` records from the city's point dataset. The complete selection covers the published agglomeration, not the entire municipality. Original `identifiant` values are kept; long-term ID stability is not guaranteed by the publisher. General PMR access requires the appropriate parking card and does not imply current availability. Capacity and orientation remain unknown. Original parking-zone hours, dimensions and other claims are preserved in `source_attributes`; they are context, not automatically interpreted as PMR restrictions. `source_updated_at` uses `date_modif`, not portal processing time. The list is indicative and on-site signs remain authoritative.
 
