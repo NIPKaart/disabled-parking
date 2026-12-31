@@ -4,6 +4,7 @@
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -108,9 +109,10 @@ class DeliveryTests(unittest.TestCase):
     """Exercise the registered selection with a mock bucket."""
 
     def test_retry(self) -> None:
-        """Retry the same bytes and UUID after an interrupted upload."""
-        dataset = DATASETS["dusseldorf"]
+        """If readmitted, retry the same bytes and UUID after an interrupted upload."""
+        dataset = replace(DATASETS["dusseldorf"], admission="active")
         with (
+            patch.dict(DATASETS, {"dusseldorf": dataset}),
             tempfile.TemporaryDirectory() as tmp,
             patch.object(
                 ODPDusseldorf,

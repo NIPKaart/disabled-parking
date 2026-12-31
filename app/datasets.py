@@ -408,7 +408,7 @@ DATASETS = {
         ),
     ),
     "bottrop": Dataset(
-        admission="active",
+        admission="rejected",
         code="de-bottrop",
         selection="behindertenparkplaetze-punkte",
         source=bottrop.Municipality,
@@ -433,7 +433,7 @@ DATASETS = {
         ),
     ),
     "dusseldorf": Dataset(
-        admission="active",
+        admission="rejected",
         code="de-duesseldorf",
         selection="behplz-general",
         source=dusseldorf.Municipality,
