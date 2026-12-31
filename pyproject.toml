@@ -30,7 +30,7 @@ cities = [
   "dresden>=2.0.0,<3.0.0",
   "dusseldorf==2.1.0",
   "eindhoven==8.0.0",
-  "hamburg>=5.0.0,<6.0.0",
+  "hamburg>=6.0.0,<6.1.0",
   "koeln==1.0.0",
   "liege>=2.0.0,<3.0.0",
   "namur==2.0.1",
