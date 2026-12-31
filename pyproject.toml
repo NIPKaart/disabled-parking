@@ -25,7 +25,7 @@ Documentation = "https://github.com/nipkaart/disabled-parking"
 cities = [
   "antwerpen==2.0.1",
   "arnhem==2.0.1",
-  "brussel>=0.2.1,<0.3.0",
+  "brussel>=2.0.0,<2.1.0",
   "dortmund==0.1.0",
   "dresden>=2.0.0,<3.0.0",
   "dusseldorf==2.1.0",
