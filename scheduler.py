@@ -12,8 +12,7 @@ from threading import Event
 from time import monotonic
 from typing import TYPE_CHECKING
 
-from app.datasets import DATASETS
-from app.proposals import PROPOSAL_SOURCES
+from app.datasets import source_names
 
 if TYPE_CHECKING:
     from types import FrameType
@@ -100,8 +99,7 @@ def main() -> None:
         with args.lock.open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             commands = {
-                source: [*command, "--city", source]
-                for source in (*DATASETS, *PROPOSAL_SOURCES)
+                source: [*command, "--city", source] for source in source_names()
             }
             schedule(commands, args.interval, args.timeout, stopped)
     except OSError as error:

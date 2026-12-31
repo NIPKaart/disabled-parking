@@ -1,5 +1,5 @@
 """Exercise registration through the same CLI and collector used by real sources."""
-# ruff: noqa: PT009
+# ruff: noqa: PT009, PT027
 
 from __future__ import annotations
 
@@ -8,14 +8,16 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from dataclasses import replace
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import boto3
 from botocore.stub import ANY, Stubber
 
-from app.datasets import DATASETS, Dataset, SourceDescription
-from app.records import Collection
+from app.datasets import DATASETS, Dataset, SourceDescription, source_names
+from app.proposals.netherlands import ndw
+from app.records import Collection, SourceError
 from collector import run_once
 from export import main
 
@@ -41,6 +43,36 @@ class ExampleSource:
 class DatasetTests(unittest.TestCase):
     """A new registration alone must route both export and collection."""
 
+    def test_proposal_admission(self) -> None:
+        """Apply the same delivery policy to national proposals."""
+        with patch.object(ndw, "ADMISSION", "candidate"):
+            self.assertNotIn("ndw", source_names())
+            self.assertIn("ndw", source_names(local=True))
+        with patch.object(ndw, "ADMISSION", "rejected"):
+            self.assertNotIn("ndw", source_names(local=True))
+
+    def test_admission(self) -> None:
+        """Allow local review but prevent pending retries for inactive sources."""
+        dataset = DATASETS["amsterdam"]
+        candidate = Dataset(
+            dataset.code, dataset.selection, dataset.source, dataset.description
+        )
+        client = MagicMock()
+        with tempfile.TemporaryDirectory() as directory:
+            pending = Path(directory) / dataset.code / "pending.json"
+            pending.parent.mkdir()
+            pending.write_bytes(b"pending")
+            for item in (candidate, replace(candidate, admission="rejected")):
+                with patch.dict(DATASETS, {"amsterdam": item}):
+                    self.assertNotIn("amsterdam", source_names())
+                    self.assertEqual(
+                        "amsterdam" in source_names(local=True), item == candidate
+                    )
+                    with self.assertRaisesRegex(SourceError, "disabled"):
+                        run_once(client, "test", Path(directory))
+                    self.assertEqual(pending.read_bytes(), b"pending")
+        self.assertFalse(client.mock_calls)
+
     def test_registered_source_reaches_cli_and_its_own_bucket_prefix(self) -> None:
         """No exporter, CLI or collector city branch is needed for another source."""
         description = SourceDescription(
@@ -58,7 +90,9 @@ class DatasetTests(unittest.TestCase):
             bounds=(4.5, 50.5, 5.5, 51.5),
             expected_interval_hours=24,
         )
-        dataset = Dataset("nl-example", "all", ExampleSource, description)
+        dataset = Dataset(
+            "nl-example", "all", ExampleSource, description, admission="active"
+        )
         client = boto3.client(
             "s3",
             region_name="auto",

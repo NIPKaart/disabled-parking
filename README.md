@@ -13,7 +13,7 @@
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
 
-The [NIPKaart](https://nipkaart.nl) collector uploads complete snapshots of [registered municipal datasets](app/datasets.py) to private Cloudflare R2 for review in core. [Location proposals](app/proposals/__init__.py) follow a separate delivery path.
+The [NIPKaart](https://nipkaart.nl) collector uploads complete snapshots of [active municipal datasets](app/datasets.py) to private Cloudflare R2 for review in core. [Location proposals](app/proposals/__init__.py) follow a separate delivery path.
 
 ## Run
 
@@ -49,7 +49,9 @@ The NDW current-state API returns the national placed E6 selection in one respon
 
 ## Development
 
-Register municipal datasets in [`app/datasets.py`](app/datasets.py). Each source returns a shared `Collection`; the exporter and scheduler use the registry automatically. Register location proposal sources in [`app/proposals/__init__.py`](app/proposals/__init__.py) and keep their implementations in the corresponding country package.
+Apply the [shared admission policy](https://github.com/NIPKaart/core/blob/main/docs/development/integration-contracts.md#admission-policy-for-external-parking-data) in this repository. Record evidence, reuse rights and the decision in the source issue or PR. Set `admission` on municipal datasets or `ADMISSION` on proposal modules. Only `active` sources enter scheduling, R2 delivery and retries. A `rejected` source is also excluded from the local export CLI. Core separately approves intake and publication.
+
+Register municipal datasets in [`app/datasets.py`](app/datasets.py). New municipal datasets default to `candidate` for local export. Register location proposal sources in [`app/proposals/__init__.py`](app/proposals/__init__.py) and keep their implementations in the corresponding country package.
 
 ```bash
 uv run python -m unittest discover -s tests -v

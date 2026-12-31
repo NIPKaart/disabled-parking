@@ -19,7 +19,7 @@ from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 from requests.exceptions import HTTPError
 
-from app.datasets import DATASETS
+from app.datasets import DATASETS, source_names
 from app.export import MAX_BYTES, export_dataset
 from app.proposals import PROPOSAL_SOURCES
 from app.records import SourceError
@@ -66,11 +66,20 @@ def upload(
     return key
 
 
+def delivery_code(city: str) -> str:
+    """Check admission before fetching or retrying a delivery."""
+    if city not in source_names():
+        msg = f"Delivery disabled for {city}"
+        raise SourceError(msg)
+    proposal = PROPOSAL_SOURCES.get(city)
+    return proposal.CODE if proposal is not None else DATASETS[city].code
+
+
 def delivery_key(payload: dict[str, str], city: str) -> str:
     """Verify the pending envelope before selecting its private bucket path."""
     delivery_id = str(UUID(payload["delivery_id"]))
     proposal = PROPOSAL_SOURCES.get(city)
-    code = proposal.CODE if proposal is not None else DATASETS[city].code
+    code = delivery_code(city)
     if payload["dataset"] != code:
         message = "Pending delivery belongs to another dataset"
         raise ValueError(message)
@@ -86,7 +95,7 @@ def run_once(
 ) -> str:
     """Keep the pending artifact until acknowledged; never fetch its replacement."""
     proposal = PROPOSAL_SOURCES.get(city)
-    code = proposal.CODE if proposal is not None else DATASETS[city].code
+    code = delivery_code(city)
     directory = directory / code
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / "delivery.lock").open("a") as lock:
@@ -138,9 +147,7 @@ def main() -> None:
     """Require R2 credentials and keep credential-bearing errors out of logs."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=Path("/data"))
-    parser.add_argument(
-        "--city", choices=(*DATASETS, *PROPOSAL_SOURCES), default="amsterdam"
-    )
+    parser.add_argument("--city", choices=source_names(), default="amsterdam")
     args = parser.parse_args()
     try:
         endpoint = os.environ["R2_ENDPOINT"]

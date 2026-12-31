@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from typing import BinaryIO
 
+ADMISSION = "active"
 CODE = "nl-ndw-e6"
 FORMAT = "nipkaart-location-proposals-1"
 MAX_BYTES = 64 * 1024 * 1024

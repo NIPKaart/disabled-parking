@@ -4,7 +4,7 @@ import argparse
 import asyncio
 from pathlib import Path
 
-from app.datasets import DATASETS, REVIEW_DATASETS
+from app.datasets import source_names
 from app.export import export_dataset
 from app.proposals import PROPOSAL_SOURCES
 from app.records import SourceError
@@ -16,7 +16,7 @@ def main() -> None:
     parser.add_argument(
         "--city",
         required=True,
-        choices=(*DATASETS, *REVIEW_DATASETS, *PROPOSAL_SOURCES),
+        choices=source_names(local=True),
     )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()

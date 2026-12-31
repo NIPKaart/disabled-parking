@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Protocol
+from typing import TYPE_CHECKING, Literal, Protocol
 
 from app.cities.belgium import antwerpen, namur
 from app.cities.germany import (
@@ -16,6 +16,7 @@ from app.cities.germany import (
 )
 from app.cities.netherlands import amsterdam, arnhem, den_haag, eindhoven, groningen
 from app.cities.sweden import stockholm
+from app.proposals import PROPOSAL_SOURCES
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -79,11 +80,13 @@ class Dataset:
     selection: str
     source: Callable[[], Source]
     description: SourceDescription
+    admission: Literal["candidate", "active", "rejected"] = "candidate"
 
 
 # Licences and terms verified on the publication pages on 2026-09-28.
 DATASETS = {
     "dortmund": Dataset(
+        admission="active",
         code="de-dortmund",
         selection="oeffentlich-all",
         source=dortmund.Municipality,
@@ -109,6 +112,7 @@ DATASETS = {
         ),
     ),
     "koeln": Dataset(
+        admission="active",
         code="de-koeln",
         selection="general-disabled-all",
         source=koeln.Municipality,
@@ -136,6 +140,7 @@ DATASETS = {
         ),
     ),
     "antwerpen": Dataset(
+        admission="active",
         code="be-antwerpen",
         selection="identified-disabled-all",
         source=antwerpen.Municipality,
@@ -163,6 +168,7 @@ DATASETS = {
         ),
     ),
     "groningen": Dataset(
+        admission="active",
         code="nl-groningen",
         selection="gehandicapten-algemeen-e06-all",
         source=groningen.Municipality,
@@ -191,6 +197,7 @@ DATASETS = {
         ),
     ),
     "den-haag": Dataset(
+        admission="active",
         code="nl-den-haag",
         selection="algemeen-wfs-all",
         source=den_haag.Municipality,
@@ -223,6 +230,7 @@ DATASETS = {
         ),
     ),
     "stockholm": Dataset(
+        admission="active",
         code="se-stockholm",
         selection="prorelsehindrad-all",
         source=stockholm.Municipality,
@@ -248,6 +256,7 @@ DATASETS = {
         ),
     ),
     "amsterdam": Dataset(
+        admission="active",
         code="nl-amsterdam",
         selection="e6a-all",
         source=amsterdam.Municipality,
@@ -270,6 +279,7 @@ DATASETS = {
         ),
     ),
     "arnhem": Dataset(
+        admission="active",
         code="nl-arnhem",
         selection="e6a-all",
         source=arnhem.Municipality,
@@ -296,6 +306,7 @@ DATASETS = {
         ),
     ),
     "eindhoven": Dataset(
+        admission="active",
         code="nl-eindhoven",
         selection="gehandicapten-all",
         source=eindhoven.Municipality,
@@ -319,6 +330,7 @@ DATASETS = {
         ),
     ),
     "namur": Dataset(
+        admission="active",
         code="be-namur",
         selection="pmr-all",
         source=namur.Municipality,
@@ -346,6 +358,7 @@ DATASETS = {
         ),
     ),
     "gelsenkirchen": Dataset(
+        admission="active",
         code="de-gelsenkirchen-public",
         selection="reviewed-public",
         source=gelsenkirchen.Municipality,
@@ -370,6 +383,7 @@ DATASETS = {
         ),
     ),
     "bielefeld": Dataset(
+        admission="active",
         code="de-bielefeld",
         selection="parken-schwerbehinderte-p-all",
         source=bielefeld.Municipality,
@@ -394,6 +408,7 @@ DATASETS = {
         ),
     ),
     "bottrop": Dataset(
+        admission="active",
         code="de-bottrop",
         selection="behindertenparkplaetze-punkte",
         source=bottrop.Municipality,
@@ -418,6 +433,7 @@ DATASETS = {
         ),
     ),
     "dusseldorf": Dataset(
+        admission="active",
         code="de-duesseldorf",
         selection="behplz-general",
         source=dusseldorf.Municipality,
@@ -444,5 +460,15 @@ DATASETS = {
     ),
 }
 
-# Local review only. The scheduler and R2 collector iterate DATASETS.
-REVIEW_DATASETS: dict[str, Dataset] = {}
+
+def source_names(*, local: bool = False) -> list[str]:
+    """Only active sources may deliver. Candidates may export locally."""
+    allowed = {"active", "candidate"} if local else {"active"}
+    return [
+        *(name for name, dataset in DATASETS.items() if dataset.admission in allowed),
+        *(
+            name
+            for name, source in PROPOSAL_SOURCES.items()
+            if source.ADMISSION in allowed
+        ),
+    ]
