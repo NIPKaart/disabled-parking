@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
-from app.datasets import DATASETS, REVIEW_DATASETS
+from app.datasets import DATASETS
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -117,7 +117,7 @@ def write_records(
 
 async def export_dataset(city: str, output: Path) -> int:
     """Bound source collection and write only its verified complete result."""
-    dataset = DATASETS.get(city) or REVIEW_DATASETS[city]
+    dataset = DATASETS[city]
     retrieved_at = datetime.now(UTC)
     async with asyncio.timeout(FETCH_TIMEOUT):
         result = await dataset.source().collect()
